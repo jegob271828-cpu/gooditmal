@@ -499,7 +499,8 @@
           "id": 1,
           "refWord": "갑",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "
+[민속] 천간의 첫째."
         }
       ]
     },
@@ -510,7 +511,7 @@
           "id": 1,
           "refWord": "을",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 둘째."
         },
         {
           "id": 2,
@@ -527,7 +528,7 @@
           "id": 1,
           "refWord": "병",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 셋째."
         }
       ]
     },
@@ -538,7 +539,7 @@
           "id": 1,
           "refWord": "정",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 넷째."
         }
       ]
     },
@@ -549,7 +550,7 @@
           "id": 1,
           "refWord": "무",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 다섯째."
         }
       ]
     },
@@ -560,7 +561,7 @@
           "id": 1,
           "refWord": "기",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 여섯째."
         },
         {
           "id": 2,
@@ -577,7 +578,7 @@
           "id": 1,
           "refWord": "경",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 일곱째."
         }
       ]
     },
@@ -588,7 +589,7 @@
           "id": 1,
           "refWord": "신",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 여덟째."
         },
         {
           "id": 2,
@@ -605,7 +606,7 @@
           "id": 1,
           "refWord": "임",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 아홉째."
         }
       ]
     },
@@ -616,7 +617,7 @@
           "id": 1,
           "refWord": "계",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[민속] 천간의 열째."
         },
         {
           "id": 2,
@@ -704,17 +705,6 @@
         {
           "id": 1,
           "refWord": "약",
-          "homonymNo": 0,
-          "definition": ""
-        }
-      ]
-    },
-    {
-      "word": "놓",
-      "senses": [
-        {
-          "id": 1,
-          "refWord": "소반",
           "homonymNo": 0,
           "definition": ""
         }
