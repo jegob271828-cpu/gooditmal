@@ -79,7 +79,7 @@
           "id": 1,
           "refWord": "나무",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "줄기나 가지가 목질로 된 여러해살이 식물. 집을 짓거나 가구, 그릇 따위를 만들 때 재료로 사용하는 재목. 땔감이 되는 나무."
         }
       ]
     },
@@ -117,24 +117,13 @@
       ]
     },
     {
-      "word": "큰볕",
-      "senses": [
-        {
-          "id": 1,
-          "refWord": "태양",
-          "homonymNo": 0,
-          "definition": ""
-        }
-      ]
-    },
-    {
       "word": "빛꽃",
       "senses": [
         {
           "id": 1,
           "refWord": "태양",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "[천문] 태양계의 중심이 되는 항성. 매우 소중하거나 희망을 주는 존재를 비유적으로 이르는 말."
         }
       ]
     },
