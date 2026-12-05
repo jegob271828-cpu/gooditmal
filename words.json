@@ -90,7 +90,7 @@
           "id": 1,
           "refWord": "지팡이",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "걸을 때에 도움을 얻기 위하여 짚는 막대기."
         }
       ]
     },
@@ -112,7 +112,7 @@
           "id": 1,
           "refWord": "수레",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "바퀴를 달아서 굴러가게 만든 기구. 사람이 타거나 짐을 싣는다."
         }
       ]
     },
@@ -134,19 +134,19 @@
           "id": 1,
           "refWord": "예쁘다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "생긴 모양이 아름다워 눈으로 보기에 좋다. 행동이나 동작이 보기에 사랑스럽거나 귀엽다. 아이가 말을 잘 듣거나 행동이 발라서 흐뭇하다."
         },
         {
           "id": 2,
           "refWord": "아름답다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "보이는 대상이나 음향, 목소리 따위가 균형과 조화를 이루어 눈과 귀에 즐거움과 만족을 줄 만하다. 하는 일이나 마음씨 따위가 훌륭하고 갸륵한 데가 있다."
         },
         {
           "id": 3,
           "refWord": "멋지다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "보기에 썩 좋다. 썩 훌륭하다."
         }
       ]
     },
@@ -157,7 +157,7 @@
           "id": 1,
           "refWord": "맛있다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "음식의 맛이 좋다."
         }
       ]
     },
@@ -166,9 +166,9 @@
       "senses": [
         {
           "id": 1,
-          "refWord": "(성적으로)매력적이다",
+          "refWord": "매력적이다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "사람의 마음을 사로잡아 끄는 힘이 있다."
         }
       ]
     },
@@ -177,21 +177,21 @@
       "senses": [
         {
           "id": 1,
-          "refWord": "(난이도가)어렵다",
+          "refWord": "어렵다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "하기가 까다로워 힘에 겹다. 겪게 되는 곤란이나 시련이 많다. 말이나 글이 이해하기에 까다롭다."
         },
         {
           "id": 2,
-          "refWord": "(기세가)매섭다",
+          "refWord": "매섭다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "남이 겁을 낼 만큼 성질이나 기세 따위가 매몰차고 날카롭다. 정도가 매우 심하다. 비판이나 비난, 공격 따위가 이치에 맞고 날카로워 두려움을 주는 상태이다."
         },
         {
           "id": 3,
-          "refWord": "(느낌이나 인상이)무섭다",
+          "refWord": "무섭다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "어떤 대상에 대하여 꺼려지거나 무슨 일이 일어날까 겁나는 데가 있다. 두려움이나 놀라움을 느낄 만큼 성질이나 기세 따위가 몹시 사납다. 정도가 매우 심하다."
         }
       ]
     },
@@ -200,9 +200,9 @@
       "senses": [
         {
           "id": 1,
-          "refWord": "(관계가)가깝다",
+          "refWord": "가깝다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "어느 한 곳에서 다른 곳까지의 거리가 짧다. 서로의 사이가 다정하고 친하다. 어떤 수치에 근접하다."
         }
       ]
     },
@@ -211,9 +211,9 @@
       "senses": [
         {
           "id": 1,
-          "refWord": "(관계가)가깝다",
+          "refWord": "가깝다",
           "homonymNo": 0,
-          "definition": ""
+          "definition": "어느 한 곳에서 다른 곳까지의 거리가 짧다. 서로의 사이가 다정하고 친하다. 어떤 수치에 근접하다."
         }
       ]
     },
