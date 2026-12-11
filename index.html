@@ -191,7 +191,7 @@
       });
   }
 
-  var MAIN_FILE = 'words_01.json';
+ var names = ['words_01.json'];   // 첫 번째 파일 (실제 파일명에 맞게)
 for (var i = 2; i <= MAX_EXTRA; i++) names.push('words_' + pad2(i) + '.json');
 
   Promise.all(names.map(loadFile)).then(function (files) {
