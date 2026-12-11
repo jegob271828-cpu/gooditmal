@@ -192,7 +192,7 @@
   }
 
   var names = [MAIN_FILE];
-  for (var i = 1; i <= MAX_EXTRA; i++) names.push('words_' + pad2(i) + '.json');
+  for (var i = 2; i <= MAX_EXTRA; i++) names.push('words_' + pad2(i) + '.json');
 
   Promise.all(names.map(loadFile)).then(function (files) {
     var main = files[0];
