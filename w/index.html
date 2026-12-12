@@ -7,32 +7,29 @@
 <p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul></ul>
 <ul id="list"></ul>
 <p id="status">불러오는 중...</p>
+<ul id="list"></ul>
+<p id="status">불러오는 중...</p>
 <script>
-const BASE = "/gooditmal/";   // words_01.json이 있는 폴더 (하위 폴더에 있으면 예: "/gooditmal/data/")
+const BASE = "/gooditmal/";   // words_01.json이 있는 폴더
 const ul = document.getElementById("list");
 const status = document.getElementById("status");
-
-function toText(w) {
-  if (typeof w === "string") return w;
-  return w.word || w.term || w.title || w.name || w.headword || JSON.stringify(w);
-}
 
 async function loadAll() {
   let total = 0;
   for (let i = 1; i <= 99; i++) {
     const n = String(i).padStart(2, "0");
     const res = await fetch(BASE + "words_" + n + ".json");
-    if (!res.ok) break;                       // 없는 번호를 만나면 종료
+    if (!res.ok) break;                        // 없는 번호를 만나면 종료
     const data = await res.json();
-    const items = Array.isArray(data) ? data : Object.values(data);
     const frag = document.createDocumentFragment();
-    items.forEach(w => {
+    (data.entries || []).forEach(e => {
       const li = document.createElement("li");
-      li.textContent = toText(w);
+      const def = e.senses && e.senses[0] ? e.senses[0].definition : "";
+      li.textContent = def ? e.word + " — " + def : e.word;
       frag.appendChild(li);
+      total++;
     });
     ul.appendChild(frag);
-    total += items.length;
   }
   status.textContent = total ? "총 " + total + "개" : "목록을 불러오지 못했습니다. 파일 경로를 확인하세요.";
 }
