@@ -4,4 +4,20 @@
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
 <link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/"></head>
 <body><main style="max-width:800px;margin:0 auto;padding:24px 16px"><h1>전체 단어 목록</h1>
-<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul></ul></main></body></html>
+<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul></ul>
+<script>
+fetch("/gooditmal/words.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    const ul = document.querySelector("ul");
+    const list = Array.isArray(data) ? data : Object.keys(data);
+    list.forEach(w => {
+      const li = document.createElement("li");
+      li.textContent = typeof w === "string" ? w : (w.word || w.term || w.title || "");
+      ul.appendChild(li);
+    });
+  })
+  .catch(e => {
+    document.querySelector("ul").innerHTML = "<li>목록을 불러오지 못했습니다 (" + e.message + ")</li>";
+  });
+</script></main></body></html>
