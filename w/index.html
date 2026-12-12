@@ -1,37 +1,101 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전체 단어 목록 - 굳있말 큰말긃 고유어 사전</title>
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
-<link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/"></head>
-<body><main style="max-width:800px;margin:0 auto;padding:24px 16px"><h1>전체 단어 목록</h1>
-<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul></ul>
-<ul id="list"></ul>
-<p id="status">불러오는 중...</p>
-<ul id="list"></ul>
-<p id="status">불러오는 중...</p>
+<link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/">
+<style>
+  body { margin: 0; background: #fbeef0; color: #33232a; font-family: sans-serif; }
+  main { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
+  h1, .top, #status { text-align: center; }
+  a { color: #a0345a; }
+  #list { list-style: none; padding: 0; }
+  #list > li { background: #fff; border-radius: 8px; padding: 12px 20px; margin-bottom: 10px; }
+  #list strong { font-size: 1.1rem; }
+  #list ol { margin: 6px 0 0; padding-left: 22px; line-height: 1.6; }
+  .ref { font-weight: bold; margin-right: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>전체 단어 목록</h1>
+  <p class="top"><a href="/gooditmal/">사전 검색으로 돌아가기</a></p>
+  <p id="status">불러오는 중...</p>
+  <ul id="list"></ul>
+</main>
 <script>
 const BASE = "/gooditmal/";   // words_01.json이 있는 폴더
 const ul = document.getElementById("list");
-const status = document.getElementById("status");
+const statusEl = document.getElementById("status");
+
+// 파일 하나를 읽습니다. 없는 파일은 null
+async function loadFile(i) {
+  const name = "words_" + String(i).padStart(2, "0") + ".json";
+  try {
+    const res = await fetch(BASE + name, { cache: "no-store" });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return { name, data: await res.json() };
+  } catch (err) {
+    return { name, error: err.message };
+  }
+}
+
+// 검색 페이지와 같은 세 가지 JSON 형식을 받아들입니다.
+function toEntries(d) {
+  const list = Array.isArray(d) ? d : d && d.entries;
+  if (Array.isArray(list)) {
+    return list.filter(e => e && e.word != null && Array.isArray(e.senses));
+  }
+  return Object.entries(d || {}).map(([word, v]) => ({
+    word,
+    senses: [].concat(v).map(x => ({ refWord: String(x) }))
+  }));
+}
 
 async function loadAll() {
-  let total = 0;
-  for (let i = 1; i <= 99; i++) {
-    const n = String(i).padStart(2, "0");
-    const res = await fetch(BASE + "words_" + n + ".json");
-    if (!res.ok) break;                        // 없는 번호를 만나면 종료
-    const data = await res.json();
-    const frag = document.createDocumentFragment();
-    (data.entries || []).forEach(e => {
-      const li = document.createElement("li");
-      const def = e.senses && e.senses[0] ? e.senses[0].definition : "";
-      li.textContent = def ? e.word + " — " + def : e.word;
-      frag.appendChild(li);
-      total++;
+  const files = await Promise.all(Array.from({ length: 99 }, (_, i) => loadFile(i + 1)));
+  const words = new Map();   // 같은 표제어의 뜻은 하나로 합칩니다.
+  const problems = [];
+
+  files.forEach(f => {
+    if (!f) return;
+    if (f.error) { problems.push(f.name + ": " + f.error); return; }
+    toEntries(f.data).forEach(e => {
+      const key = String(e.word).normalize("NFC");
+      if (!words.has(key)) words.set(key, []);
+      words.get(key).push(...e.senses);
     });
-    ul.appendChild(frag);
-  }
-  status.textContent = total ? "총 " + total + "개" : "목록을 불러오지 못했습니다. 파일 경로를 확인하세요.";
+  });
+
+  const frag = document.createDocumentFragment();
+  words.forEach((senses, word) => {
+    const li = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = word;
+    const ol = document.createElement("ol");
+
+    senses.forEach(s => {   // 모든 뜻을 표시
+      const item = document.createElement("li");
+      const ref = document.createElement("span");
+      ref.className = "ref";
+      ref.textContent = (s.refWord || "") + (s.homonymNo ?? "");
+      item.append(ref, s.definition || "");
+      ol.appendChild(item);
+    });
+
+    li.append(title, ol);
+    frag.appendChild(li);
+  });
+  ul.appendChild(frag);
+
+  let text = words.size ? "총 " + words.size + "개" : "목록을 불러오지 못했습니다. 파일 경로를 확인하세요.";
+  if (problems.length) text += " (불러오지 못한 파일 → " + problems.join(" / ") + ")";
+  statusEl.textContent = text;
 }
 loadAll();
-</script></main></body></html>
+</script>
+</body>
+</html>
