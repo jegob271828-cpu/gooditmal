@@ -96,7 +96,7 @@ with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fp:
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
 <link rel="canonical" href="{BASE}/{DIR}/w/"></head>
 <body><main style="max-width:800px;margin:0 auto;padding:24px 16px"><h1>전체 단어 목록</h1>
-<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul>{links}</ul></main></body></html>''')
+<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul><li></li></ul></main></body></html>''')
 
 # 3) sitemap.xml
 all_urls = [f"{BASE}/", f"{BASE}/{DIR}/", f"{BASE}/{DIR}/w/"] + urls
