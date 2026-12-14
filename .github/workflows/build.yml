@@ -1,0 +1,34 @@
+name: build-pages
+on:
+  push:
+    branches: [main]
+    paths: ["words_*.json", "build_seo.py", ".github/workflows/build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: gooditmal
+      - name: build
+        run: |
+          sed -i "s/^TODAY = .*/TODAY = \"$(TZ=Asia/Seoul date +%F)\"/" gooditmal/build_seo.py
+          find gooditmal/w -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          python3 gooditmal/build_seo.py
+          mv sitemap.xml gooditmal/
+      - name: upload
+        working-directory: gooditmal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A w sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "단어 페이지 자동 갱신"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
