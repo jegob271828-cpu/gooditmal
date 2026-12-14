@@ -1,0 +1,41 @@
+body {
+  background: #fff9c4;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.7;
+  color: #333;
+  text-align: center;
+  word-break: keep-all;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin: 32px 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #f2b705;
+}
+
+ol {
+  padding: 0;
+  list-style-position: inside;
+  text-align: left;
+}
+
+li {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 대응 낱말(예: 친정4)과 뜻풀이를 줄바꿈 */
+li > :first-child:not(:only-child) {
+  display: block;
+  font-weight: bold;
+  color: #8a5a00;
+}
+
+a { color: #8a5a00; }
