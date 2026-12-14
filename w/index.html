@@ -1,101 +1,329 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전체 단어 목록 - 굳있말 큰말긃 고유어 사전</title>
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
-<link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/">
-<style>
-  body { margin: 0; background: #fbeef0; color: #33232a; font-family: sans-serif; }
-  main { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
-  h1, .top, #status { text-align: center; }
-  a { color: #a0345a; }
-  #list { list-style: none; padding: 0; }
-  #list > li { background: #fff; border-radius: 8px; padding: 12px 20px; margin-bottom: 10px; }
-  #list strong { font-size: 1.1rem; }
-  #list ol { margin: 6px 0 0; padding-left: 22px; line-height: 1.6; }
-  .ref { font-weight: bold; margin-right: 8px; }
-</style>
-</head>
-<body>
-<main>
-  <h1>전체 단어 목록</h1>
-  <p class="top"><a href="/gooditmal/">사전 검색으로 돌아가기</a></p>
-  <p id="status">불러오는 중...</p>
-  <ul id="list"></ul>
-</main>
-<script>
-const BASE = "/gooditmal/";   // words_01.json이 있는 폴더
-const ul = document.getElementById("list");
-const statusEl = document.getElementById("status");
-
-// 파일 하나를 읽습니다. 없는 파일은 null
-async function loadFile(i) {
-  const name = "words_" + String(i).padStart(2, "0") + ".json";
-  try {
-    const res = await fetch(BASE + name, { cache: "no-store" });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return { name, data: await res.json() };
-  } catch (err) {
-    return { name, error: err.message };
-  }
-}
-
-// 검색 페이지와 같은 세 가지 JSON 형식을 받아들입니다.
-function toEntries(d) {
-  const list = Array.isArray(d) ? d : d && d.entries;
-  if (Array.isArray(list)) {
-    return list.filter(e => e && e.word != null && Array.isArray(e.senses));
-  }
-  return Object.entries(d || {}).map(([word, v]) => ({
-    word,
-    senses: [].concat(v).map(x => ({ refWord: String(x) }))
-  }));
-}
-
-async function loadAll() {
-  const files = await Promise.all(Array.from({ length: 99 }, (_, i) => loadFile(i + 1)));
-  const words = new Map();   // 같은 표제어의 뜻은 하나로 합칩니다.
-  const problems = [];
-
-  files.forEach(f => {
-    if (!f) return;
-    if (f.error) { problems.push(f.name + ": " + f.error); return; }
-    toEntries(f.data).forEach(e => {
-      const key = String(e.word).normalize("NFC");
-      if (!words.has(key)) words.set(key, []);
-      words.get(key).push(...e.senses);
-    });
-  });
-
-  const frag = document.createDocumentFragment();
-  words.forEach((senses, word) => {
-    const li = document.createElement("li");
-    const title = document.createElement("strong");
-    title.textContent = word;
-    const ol = document.createElement("ol");
-
-    senses.forEach(s => {   // 모든 뜻을 표시
-      const item = document.createElement("li");
-      const ref = document.createElement("span");
-      ref.className = "ref";
-      ref.textContent = (s.refWord || "") + (s.homonymNo ?? "");
-      item.append(ref, s.definition || "");
-      ol.appendChild(item);
-    });
-
-    li.append(title, ol);
-    frag.appendChild(li);
-  });
-  ul.appendChild(frag);
-
-  let text = words.size ? "총 " + words.size + "개" : "목록을 불러오지 못했습니다. 파일 경로를 확인하세요.";
-  if (problems.length) text += " (불러오지 못한 파일 → " + problems.join(" / ") + ")";
-  statusEl.textContent = text;
-}
-loadAll();
-</script>
-</body>
-</html>
+<link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/"></head>
+<body><main style="max-width:800px;margin:0 auto;padding:24px 16px"><h1>전체 단어 목록</h1>
+<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul><li><a href="/gooditmal/w/%EA%B0%80%EA%B9%9D%EB%9C%B0/">가깝뜰</a></li>
+<li><a href="/gooditmal/w/%EA%B0%80%EB%8D%A5%EB%8B%A4/">가덥다</a></li>
+<li><a href="/gooditmal/w/%EA%B0%80%EB%91%90%EA%B3%B3/">가두곳</a></li>
+<li><a href="/gooditmal/w/%EA%B0%80%EB%B3%8D%EC%82%AC/">가볍사</a></li>
+<li><a href="/gooditmal/w/%EA%B0%80%EB%B3%8D%EC%A4%84/">가볍줄</a></li>
+<li><a href="/gooditmal/w/%EA%B0%80%EC%A7%80%EB%8B%A4/">가지다</a></li>
+<li><a href="/gooditmal/w/%EA%B0%80%ED%85%81%EB%8B%A4/">가텁다</a></li>
+<li><a href="/gooditmal/w/%EA%B0%92/">값</a></li>
+<li><a href="/gooditmal/w/%EA%B0%99%EB%B0%B0%EC%9B%80/">같배움</a></li>
+<li><a href="/gooditmal/w/%EA%B0%9C/">개</a></li>
+<li><a href="/gooditmal/w/%EA%B2%B0%EA%BC%B4/">결꼴</a></li>
+<li><a href="/gooditmal/w/%EA%B2%B0%EB%82%98%EB%88%84%EB%8B%A4/">결나누다</a></li>
+<li><a href="/gooditmal/w/%EA%B2%B0%EC%8B%A4/">결실</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A0/">고</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A0%EB%A5%B4%EC%8B%A0/">고르신</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A0%EC%B9%98%EB%82%B3/">고치낳</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A0%EC%B9%98%EB%8B%A4/">고치다</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A4/">곤</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A7%EA%B8%80/">곧글</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A7%EB%B0%9D%EB%8B%A4/">곧밝다</a></li>
+<li><a href="/gooditmal/w/%EA%B3%A7%EC%A7%91/">곧집</a></li>
+<li><a href="/gooditmal/w/%EA%B5%B3%EC%85%88/">굳셈</a></li>
+<li><a href="/gooditmal/w/%EA%B5%BD%EC%9D%BC/">굽일</a></li>
+<li><a href="/gooditmal/w/%EA%B7%80%EB%8C%80/">귀대</a></li>
+<li><a href="/gooditmal/w/%EA%B7%B8%EC%B9%98%EB%8B%A4%2C_%EB%A9%88%EC%B6%94%EB%8B%A4/">그치다, 멈추다</a></li>
+<li><a href="/gooditmal/w/%EA%B8%80%EA%BC%B4/">글꼴</a></li>
+<li><a href="/gooditmal/w/%EA%B8%80%EB%84%8B/">글넋</a></li>
+<li><a href="/gooditmal/w/%EA%B8%80%EC%93%B0%EB%8B%A4/">글쓰다</a></li>
+<li><a href="/gooditmal/w/%EA%B8%B8/">길</a></li>
+<li><a href="/gooditmal/w/%EA%B8%B8%EC%9E%AC%EB%8B%A4/">길재다</a></li>
+<li><a href="/gooditmal/w/%EA%B9%8A%EB%AA%BB/">깊못</a></li>
+<li><a href="/gooditmal/w/%EA%B9%8A%EC%83%98/">깊샘</a></li>
+<li><a href="/gooditmal/w/%EA%B9%8A%EC%9D%BC/">깊일</a></li>
+<li><a href="/gooditmal/w/%EA%B9%8A%EC%A7%81/">깊직</a></li>
+<li><a href="/gooditmal/w/%EA%B9%8E%EA%B3%A0%EC%B9%98%EB%8B%A4/">깎고치다</a></li>
+<li><a href="/gooditmal/w/%EA%BC%AD/">꼭</a></li>
+<li><a href="/gooditmal/w/%EA%BC%AD%EA%B8%80/">꼭글</a></li>
+<li><a href="/gooditmal/w/%EA%BC%AD%EB%AC%B8/">꼭문</a></li>
+<li><a href="/gooditmal/w/%EA%BC%B4/">꼴</a></li>
+<li><a href="/gooditmal/w/%EA%BC%B4%EB%A7%90%ED%95%98%EB%8B%A4%2C_%EB%A7%90%EA%BC%B4/">꼴말하다, 말꼴</a></li>
+<li><a href="/gooditmal/w/%EA%BE%B8%EB%AF%B8%EB%A7%90/">꾸미말</a></li>
+<li><a href="/gooditmal/w/%EB%82%98%EB%88%84%EB%8B%A4/">나누다</a></li>
+<li><a href="/gooditmal/w/%EB%82%98%EB%88%84%ED%8B%80/">나누틀</a></li>
+<li><a href="/gooditmal/w/%EB%82%98%EB%8D%94%ED%95%98%EB%8B%A4/">나더하다</a></li>
+<li><a href="/gooditmal/w/%EB%82%A0/">날</a></li>
+<li><a href="/gooditmal/w/%EB%82%A0%EC%A7%91/">날집</a></li>
+<li><a href="/gooditmal/w/%EB%82%A8/">남</a></li>
+<li><a href="/gooditmal/w/%EB%82%A8%EB%82%98%EB%88%84%EB%8B%A4/">남나누다</a></li>
+<li><a href="/gooditmal/w/%EB%82%AB/">낫</a></li>
+<li><a href="/gooditmal/w/%EB%82%AE%EB%8B%A4/">낮다</a></li>
+<li><a href="/gooditmal/w/%EB%82%AE%EB%9C%BB/">낮뜻</a></li>
+<li><a href="/gooditmal/w/%EB%82%AE%EB%B0%91/">낮밑</a></li>
+<li><a href="/gooditmal/w/%EB%82%AE%EB%B3%84/">낮별</a></li>
+<li><a href="/gooditmal/w/%EB%82%AE%EB%B6%88/">낮불</a></li>
+<li><a href="/gooditmal/w/%EB%82%AE%EC%97%AC%EB%A6%AC%EB%8B%A4/">낮여리다</a></li>
+<li><a href="/gooditmal/w/%EB%84%8B%EB%B0%9D%EB%8B%A4/">넋밝다</a></li>
+<li><a href="/gooditmal/w/%EB%84%93%ED%8E%B4%EB%8B%A4/">넓펴다</a></li>
+<li><a href="/gooditmal/w/%EB%84%A3%EC%85%88/">넣셈</a></li>
+<li><a href="/gooditmal/w/%EB%86%92%EA%B3%A8/">높골</a></li>
+<li><a href="/gooditmal/w/%EB%86%92%EB%81%BC%2C_%EB%86%92%EC%8A%AC/">높끼, 높슬</a></li>
+<li><a href="/gooditmal/w/%EB%86%92%EC%86%90/">높손</a></li>
+<li><a href="/gooditmal/w/%EB%87%8C/">뇌</a></li>
+<li><a href="/gooditmal/w/%EB%88%84%EC%9E%87%EB%8B%A4%2C_%EC%9E%87%EB%88%84/">누잇다, 잇누</a></li>
+<li><a href="/gooditmal/w/%EB%88%88%EB%AA%AB/">눈몫</a></li>
+<li><a href="/gooditmal/w/%EB%8A%98%EC%96%B4%EC%84%9C%EB%8B%A4/">늘어서다</a></li>
+<li><a href="/gooditmal/w/%EB%8B%A4%EB%AF%A0/">다믠</a></li>
+<li><a href="/gooditmal/w/%EB%8B%A4%EC%84%B8%EB%8B%A4/">다세다</a></li>
+<li><a href="/gooditmal/w/%EB%8B%A4%EC%9D%BC/">다일</a></li>
+<li><a href="/gooditmal/w/%EB%8B%A4%EC%A4%84/">다줄</a></li>
+<li><a href="/gooditmal/w/%EB%8B%A6%EB%B0%B0%EC%9A%B0%EB%8B%A4/">닦배우다</a></li>
+<li><a href="/gooditmal/w/%EB%8B%AC%EB%82%98%EB%88%94/">달나눔</a></li>
+<li><a href="/gooditmal/w/%EB%8B%AC%EC%8B%AC/">달심</a></li>
+<li><a href="/gooditmal/w/%EB%8B%AC%ED%9E%98/">달힘</a></li>
+<li><a href="/gooditmal/w/%EB%8B%AD/">닭</a></li>
+<li><a href="/gooditmal/w/%EB%8B%B4%EC%A4%84%EC%9D%B4%EB%8B%A4/">담줄이다</a></li>
+<li><a href="/gooditmal/w/%EB%8C%80/">대</a></li>
+<li><a href="/gooditmal/w/%EB%8D%AE%EB%81%88/">덮끈</a></li>
+<li><a href="/gooditmal/w/%EB%8D%AE%EB%B2%BD/">덮벽</a></li>
+<li><a href="/gooditmal/w/%EB%8D%AE%EC%85%88/">덮셈</a></li>
+<li><a href="/gooditmal/w/%EB%8F%84/">도</a></li>
+<li><a href="/gooditmal/w/%EB%8F%8C%EA%B5%AC%EB%A5%B4%EB%8B%A4/">돌구르다</a></li>
+<li><a href="/gooditmal/w/%EB%8F%8C%EB%B3%B4%EB%8B%A4/">돌보다</a></li>
+<li><a href="/gooditmal/w/%EB%8F%8C%ED%99%9C/">돌활</a></li>
+<li><a href="/gooditmal/w/%EB%8F%95%EA%B0%99%EB%8B%A4/">돕같다</a></li>
+<li><a href="/gooditmal/w/%EB%8F%95%EC%9D%BC/">돕일</a></li>
+<li><a href="/gooditmal/w/%EB%91%A5%EA%BC%AD/">둥꼭</a></li>
+<li><a href="/gooditmal/w/%EB%93%A4%EA%B0%99%EB%8B%A4/">들같다</a></li>
+<li><a href="/gooditmal/w/%EB%93%A4%EB%B2%8C%EC%9D%B4%EB%8B%A4/">들벌이다</a></li>
+<li><a href="/gooditmal/w/%EB%93%A4%EC%86%9F/">들솟</a></li>
+<li><a href="/gooditmal/w/%EB%93%A4%EC%A4%84/">들줄</a></li>
+<li><a href="/gooditmal/w/%EB%93%B1%EB%8D%94%EC%9C%84/">등더위</a></li>
+<li><a href="/gooditmal/w/%EB%94%B0%EB%A5%B4%EC%93%B0%EB%8B%A4/">따르쓰다</a></li>
+<li><a href="/gooditmal/w/%EB%95%85/">땅</a></li>
+<li><a href="/gooditmal/w/%EB%96%A8%EC%96%B4%EC%A7%90/">떨어짐</a></li>
+<li><a href="/gooditmal/w/%EB%9A%AB%EC%B0%8C%EB%A5%B4%EB%8B%A4/">뚫찌르다</a></li>
+<li><a href="/gooditmal/w/%EB%9C%BB%EA%B0%99%EB%8B%A4/">뜻같다</a></li>
+<li><a href="/gooditmal/w/%EB%9D%A0%EB%90%98%EB%8B%A4%2C_%EB%90%98%EB%9D%A0/">띠되다, 되띠</a></li>
+<li><a href="/gooditmal/w/%EB%A7%88%EC%81%98%EB%8B%A4/">마쁘다</a></li>
+<li><a href="/gooditmal/w/%EB%A7%89%EB%8B%A4/">막다</a></li>
+<li><a href="/gooditmal/w/%EB%A7%8C%EB%82%98%EB%B5%88%EB%8B%A4/">만나뵈다</a></li>
+<li><a href="/gooditmal/w/%EB%A7%90/">말</a></li>
+<li><a href="/gooditmal/w/%EB%A7%90%EB%84%8B/">말넋</a></li>
+<li><a href="/gooditmal/w/%EB%A7%90%EB%9D%BC/">말라</a></li>
+<li><a href="/gooditmal/w/%EB%A7%90%EB%A7%9E%EB%8B%A4%2C_%EB%A7%9E%EB%A7%90/">말맞다, 맞말</a></li>
+<li><a href="/gooditmal/w/%EB%A7%90%EC%8B%B9/">말싹</a></li>
+<li><a href="/gooditmal/w/%EB%A7%90%EC%94%80/">말씀</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EA%B0%92/">맞값</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EA%B0%9A%EB%8B%A4/">맞갚다</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EA%B5%B4/">맞굴</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EB%B0%9D%EB%8B%A4/">맞밝다</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EC%85%88/">맞셈</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EC%86%90/">맞손</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EC%9D%B4%EB%A3%A8%EB%8B%A4%2C_%EB%A7%9E%EC%9D%B4%EB%A3%B8/">맞이루다, 맞이룸</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EC%A4%84%EC%9D%B4%EB%8B%A4%2C_%EB%A7%9E%EC%A4%84%EC%9E%84/">맞줄이다, 맞줄임</a></li>
+<li><a href="/gooditmal/w/%EB%A7%9E%EC%A7%9C%EB%8B%A4%2C_%EC%A7%9C%EB%A7%9E/">맞짜다, 짜맞</a></li>
+<li><a href="/gooditmal/w/%EB%A7%A1%EB%82%98%EB%88%84%EB%8B%A4/">맡나누다</a></li>
+<li><a href="/gooditmal/w/%EB%A7%BA%EA%B7%B8%EB%A6%AC%EB%8B%A4/">맺그리다</a></li>
+<li><a href="/gooditmal/w/%EB%A7%BA%EB%B0%9C/">맺발</a></li>
+<li><a href="/gooditmal/w/%EB%A8%B9%EB%85%98/">먹녘</a></li>
+<li><a href="/gooditmal/w/%EB%A8%B9%EC%8F%9F%EA%B8%B0/">먹쏟기</a></li>
+<li><a href="/gooditmal/w/%EB%A8%B9%EC%8F%9F%EC%9D%8C/">먹쏟음</a></li>
+<li><a href="/gooditmal/w/%EB%A8%B9%EC%9D%BC/">먹일</a></li>
+<li><a href="/gooditmal/w/%EB%A8%B9%EC%A7%81/">먹직</a></li>
+<li><a href="/gooditmal/w/%EB%A9%88%EC%B6%94%EB%8B%A4/">멈추다</a></li>
+<li><a href="/gooditmal/w/%EB%A9%8B%EB%86%93%EB%8B%A4/">멋놓다</a></li>
+<li><a href="/gooditmal/w/%EB%A9%B4%EB%82%A8/">면남</a></li>
+<li><a href="/gooditmal/w/%EB%AA%A8/">모</a></li>
+<li><a href="/gooditmal/w/%EB%AA%A8%EC%8A%B5%2C_%EB%AA%A8%EC%96%91/">모습, 모양</a></li>
+<li><a href="/gooditmal/w/%EB%AA%A8%EC%96%91/">모양</a></li>
+<li><a href="/gooditmal/w/%EB%AA%A9%EB%82%AE%EB%8B%A4/">목낮다</a></li>
+<li><a href="/gooditmal/w/%EB%AA%AB%EB%82%98%EB%88%84%EB%8B%A4%2C_%EB%82%98%EB%88%84%EB%AA%AB/">몫나누다, 나누몫</a></li>
+<li><a href="/gooditmal/w/%EB%AA%AB%ED%8B%80/">몫틀</a></li>
+<li><a href="/gooditmal/w/%EB%AA%B8%EB%B0%94%EB%A3%A8%EB%8B%A4/">몸바루다</a></li>
+<li><a href="/gooditmal/w/%EB%AA%B8%EB%B3%B4%EB%8B%A4/">몸보다</a></li>
+<li><a href="/gooditmal/w/%EB%AA%B8%EC%B9%98%EB%8B%A4/">몸치다</a></li>
+<li><a href="/gooditmal/w/%EB%AA%BB/">못</a></li>
+<li><a href="/gooditmal/w/%EB%AC%B6%EC%84%B8%EB%8B%A4/">묶세다</a></li>
+<li><a href="/gooditmal/w/%EB%AC%B8/">문</a></li>
+<li><a href="/gooditmal/w/%EB%AC%B8%EB%84%8B/">문넋</a></li>
+<li><a href="/gooditmal/w/%EB%AC%B8%EB%B3%8F/">문볏</a></li>
+<li><a href="/gooditmal/w/%EB%AC%BB%EB%8B%A4/">묻다</a></li>
+<li><a href="/gooditmal/w/%EB%AC%BC/">물</a></li>
+<li><a href="/gooditmal/w/%EB%AC%BC%ED%92%88%EB%8B%A4/">물품다</a></li>
+<li><a href="/gooditmal/w/%EB%AD%87/">뭇</a></li>
+<li><a href="/gooditmal/w/%EB%AF%A0%EC%A7%93%EB%8B%A4/">믠짓다</a></li>
+<li><a href="/gooditmal/w/%EB%AF%B8/">미</a></li>
+<li><a href="/gooditmal/w/%EB%AF%B8%EC%B9%98%ED%9E%98/">미치힘</a></li>
+<li><a href="/gooditmal/w/%EB%B0%91%EB%A7%9E%EB%8B%A4%2C_%EB%A7%9E%EB%B0%91/">밑맞다, 맞밑</a></li>
+<li><a href="/gooditmal/w/%EB%B0%91%EB%AC%BC/">밑물</a></li>
+<li><a href="/gooditmal/w/%EB%B0%94%EB%9D%BC%EB%8B%A4/">바라다</a></li>
+<li><a href="/gooditmal/w/%EB%B0%94%EC%B9%98%EB%AC%BC/">바치물</a></li>
+<li><a href="/gooditmal/w/%EB%B0%95/">박</a></li>
+<li><a href="/gooditmal/w/%EB%B0%95%EC%9E%AC%EB%8B%A4/">박재다</a></li>
+<li><a href="/gooditmal/w/%EB%B0%9B%EB%B0%B0%EC%9A%B0%EB%8B%A4/">받배우다</a></li>
+<li><a href="/gooditmal/w/%EB%B0%9B%EC%96%B4%EC%A7%88%EB%8B%A4/">받어질다</a></li>
+<li><a href="/gooditmal/w/%EB%B0%9D%EB%81%8A%EB%8B%A4/">밝끊다</a></li>
+<li><a href="/gooditmal/w/%EB%B0%9D%EB%84%8B/">밝넋</a></li>
+<li><a href="/gooditmal/w/%EB%B0%9D%EB%8B%A4/">밝다</a></li>
+<li><a href="/gooditmal/w/%EB%B0%9D%EB%B0%94%EC%B9%98%EB%8B%A4%2C_%EB%B0%9D%EB%B0%94%EC%B9%A8/">밝바치다, 밝바침</a></li>
+<li><a href="/gooditmal/w/%EB%B0%AD%EB%82%98%EB%88%84%EB%8B%A4%2C_%EB%82%98%EB%88%84%EB%B0%AD/">밭나누다, 나누밭</a></li>
+<li><a href="/gooditmal/w/%EB%B0%AD%ED%8E%B4%EB%8B%A4%2C_%ED%8E%B4%EB%B0%AD/">밭펴다, 펴밭</a></li>
+<li><a href="/gooditmal/w/%EB%B0%B0%EC%86%8C/">배소</a></li>
+<li><a href="/gooditmal/w/%EB%B0%B0%EC%9A%B0%EB%AC%BC/">배우물</a></li>
+<li><a href="/gooditmal/w/%EB%B0%B0%EC%9A%B0%EC%85%88/">배우셈</a></li>
+<li><a href="/gooditmal/w/%EB%B1%80/">뱀</a></li>
+<li><a href="/gooditmal/w/%EB%B1%83%EB%A8%B8%EB%A6%AC/">뱃머리</a></li>
+<li><a href="/gooditmal/w/%EB%B2%84%EB%A6%AC%EB%95%85/">버리땅</a></li>
+<li><a href="/gooditmal/w/%EB%B2%84%EB%A6%AC%EB%A9%B4/">버리면</a></li>
+<li><a href="/gooditmal/w/%EB%B2%84%EB%A6%AC%ED%84%B0/">버리터</a></li>
+<li><a href="/gooditmal/w/%EB%B2%8C%EC%9D%B4%ED%84%B0/">벌이터</a></li>
+<li><a href="/gooditmal/w/%EB%B2%94/">범</a></li>
+<li><a href="/gooditmal/w/%EB%B3%84/">별</a></li>
+<li><a href="/gooditmal/w/%EB%B3%B4%ED%8B%80/">보틀</a></li>
+<li><a href="/gooditmal/w/%EB%B4%87/">봇</a></li>
+<li><a href="/gooditmal/w/%EB%B6%80%EB%81%84%EB%9F%BC%EB%9D%A0%EB%8B%A4/">부끄럼띠다</a></li>
+<li><a href="/gooditmal/w/%EB%B6%80%EC%84%9D/">부석</a></li>
+<li><a href="/gooditmal/w/%EB%B6%88/">불</a></li>
+<li><a href="/gooditmal/w/%EB%B8%9C/">븜</a></li>
+<li><a href="/gooditmal/w/%EB%B8%9C%EB%AC%BC/">븜물</a></li>
+<li><a href="/gooditmal/w/%EB%B8%9C%EB%B0%9C/">븜발</a></li>
+<li><a href="/gooditmal/w/%EB%B9%88/">빈</a></li>
+<li><a href="/gooditmal/w/%EB%B9%8C/">빌</a></li>
+<li><a href="/gooditmal/w/%EB%B9%8C%EB%8B%A4/">빌다</a></li>
+<li><a href="/gooditmal/w/%EB%B9%9B%EA%BD%83/">빛꽃</a></li>
+<li><a href="/gooditmal/w/%EB%B9%A0%EB%9C%A8%EB%A6%AC%EB%8B%A4/">빠뜨리다</a></li>
+<li><a href="/gooditmal/w/%EB%BD%91%EB%8B%A4%2C_%EB%BD%91%EC%9D%8C/">뽑다, 뽑음</a></li>
+<li><a href="/gooditmal/w/%EC%82%AC%EC%A4%84/">사줄</a></li>
+<li><a href="/gooditmal/w/%EC%83%88/">새</a></li>
+<li><a href="/gooditmal/w/%EC%83%88%EB%8B%AC/">새달</a></li>
+<li><a href="/gooditmal/w/%EC%83%88%EB%B2%BD/">새벽</a></li>
+<li><a href="/gooditmal/w/%EC%83%88%EC%95%8E/">새앎</a></li>
+<li><a href="/gooditmal/w/%EC%83%9D%EA%B0%81%ED%95%98%EB%8B%A4/">생각하다</a></li>
+<li><a href="/gooditmal/w/%EC%84%B8%EB%AA%A8%EC%9C%BC%EB%8B%A4%2C_%EC%84%B8%EB%AA%A8%EC%9D%8C/">세모으다, 세모음</a></li>
+<li><a href="/gooditmal/w/%EC%84%B8%EC%A4%84/">세줄</a></li>
+<li><a href="/gooditmal/w/%EC%85%88/">셈</a></li>
+<li><a href="/gooditmal/w/%EC%86%8C/">소</a></li>
+<li><a href="/gooditmal/w/%EC%86%8C%EC%88%A0/">소술</a></li>
+<li><a href="/gooditmal/w/%EC%86%8D%EA%B3%B3/">속곳</a></li>
+<li><a href="/gooditmal/w/%EC%86%90/">손</a></li>
+<li><a href="/gooditmal/w/%EC%86%96%EB%AC%BC/">솖물</a></li>
+<li><a href="/gooditmal/w/%EC%88%98%EB%82%98%EB%88%84%EB%8B%A4/">수나누다</a></li>
+<li><a href="/gooditmal/w/%EC%88%98%EB%8D%A5%EB%8B%A4/">수덥다</a></li>
+<li><a href="/gooditmal/w/%EC%88%9C/">순</a></li>
+<li><a href="/gooditmal/w/%EC%88%A8%EB%84%8B/">숨넋</a></li>
+<li><a href="/gooditmal/w/%EC%88%A8%EB%A7%8E%EB%8B%A4/">숨많다</a></li>
+<li><a href="/gooditmal/w/%EC%88%A8%EB%AA%B8/">숨몸</a></li>
+<li><a href="/gooditmal/w/%EC%89%AC%ED%95%B4/">쉬해</a></li>
+<li><a href="/gooditmal/w/%EC%8B%A4%EB%81%8A%EB%8B%A4%2C_%EB%81%8A%EC%8B%A4/">실끊다, 끊실</a></li>
+<li><a href="/gooditmal/w/%EC%8B%B8%EC%A4%8C/">싸줌</a></li>
+<li><a href="/gooditmal/w/%EC%8C%80%EC%A3%BC%EB%8B%A4%2C_%EC%A3%BC%EC%8C%80/">쌀주다, 주쌀</a></li>
+<li><a href="/gooditmal/w/%EC%8C%88%EB%B0%B0/">쌈배</a></li>
+<li><a href="/gooditmal/w/%EC%8C%88%EC%97%B4%EB%8B%A4/">쌈열다</a></li>
+<li><a href="/gooditmal/w/%EC%8C%88%ED%8E%B4%EB%8B%A4/">쌈펴다</a></li>
+<li><a href="/gooditmal/w/%EC%95%8C%EB%A6%AC%EB%8B%A4/">알리다</a></li>
+<li><a href="/gooditmal/w/%EC%95%8C%EB%A6%BC/">알림</a></li>
+<li><a href="/gooditmal/w/%EC%95%93%EC%AA%BD/">앓쪽</a></li>
+<li><a href="/gooditmal/w/%EC%95%9E%EC%A4%84/">앞줄</a></li>
+<li><a href="/gooditmal/w/%EC%96%B4%EB%91%A1%EB%84%8B/">어둡넋</a></li>
+<li><a href="/gooditmal/w/%EC%97%86%EA%B8%80/">없글</a></li>
+<li><a href="/gooditmal/w/%EC%97%AC%EC%9C%84%EB%91%9A/">여위둚</a></li>
+<li><a href="/gooditmal/w/%EC%97%B4%EB%8B%A4/">열다</a></li>
+<li><a href="/gooditmal/w/%EC%97%B7%EB%B3%BD/">엷볽</a></li>
+<li><a href="/gooditmal/w/%EC%98%81/">영</a></li>
+<li><a href="/gooditmal/w/%EC%98%AE%EA%B8%B0%ED%9E%98%2C_%ED%9E%98%EC%98%AE%EA%B8%B0%EB%8B%A4/">옮기힘, 힘옮기다</a></li>
+<li><a href="/gooditmal/w/%EC%9A%B8%EB%B0%A9/">울방</a></li>
+<li><a href="/gooditmal/w/%EC%9B%94/">월</a></li>
+<li><a href="/gooditmal/w/%EC%9C%A4%EC%9D%BC/">윤일</a></li>
+<li><a href="/gooditmal/w/%EC%9C%A8/">율</a></li>
+<li><a href="/gooditmal/w/%EC%9C%B7/">윷</a></li>
+<li><a href="/gooditmal/w/%EC%9D%B4%EC%A7%9C/">이짜</a></li>
+<li><a href="/gooditmal/w/%EC%9D%B5%EA%B0%90/">익감</a></li>
+<li><a href="/gooditmal/w/%EC%9D%B8/">인</a></li>
+<li><a href="/gooditmal/w/%EC%9D%BC/">일</a></li>
+<li><a href="/gooditmal/w/%EC%9D%BC%EB%A8%B9%EB%8B%A4%2C_%EC%9D%BC%EB%B0%A5/">일먹다, 일밥</a></li>
+<li><a href="/gooditmal/w/%EC%9D%BC%EB%AA%B8/">일몸</a></li>
+<li><a href="/gooditmal/w/%EC%9D%BC%EC%A3%BC%EB%8B%A4/">일주다</a></li>
+<li><a href="/gooditmal/w/%EC%9D%BC%ED%8B%80/">일틀</a></li>
+<li><a href="/gooditmal/w/%EC%9E%84/">임</a></li>
+<li><a href="/gooditmal/w/%EC%9E%85%EC%94%BB%EB%8B%A4/">입씻다</a></li>
+<li><a href="/gooditmal/w/%EC%9E%87%EB%A7%BA%EB%8B%A4/">잇맺다</a></li>
+<li><a href="/gooditmal/w/%EC%9E%87%EB%A7%BA%EC%9D%8C%2C_%EC%9E%87%EB%A7%BA%EA%B8%B0/">잇맺음, 잇맺기</a></li>
+<li><a href="/gooditmal/w/%EC%9E%87%EB%B2%8C%EC%9E%84/">잇벌임</a></li>
+<li><a href="/gooditmal/w/%EC%9E%87%EC%89%AC%EB%8B%A4%2C_%EC%9E%87%EC%89%BC/">잇쉬다, 잇쉼</a></li>
+<li><a href="/gooditmal/w/%EC%9E%87%EC%A4%84/">잇줄</a></li>
+<li><a href="/gooditmal/w/%EC%A0%88%ED%8B%80/">절틀</a></li>
+<li><a href="/gooditmal/w/%EC%A0%91%EB%B6%80/">접부</a></li>
+<li><a href="/gooditmal/w/%EC%A1%B0%EC%83%88/">조새</a></li>
+<li><a href="/gooditmal/w/%EC%A3%BC%EA%B0%92/">주값</a></li>
+<li><a href="/gooditmal/w/%EC%A3%BC%EB%8B%A4/">주다</a></li>
+<li><a href="/gooditmal/w/%EC%A3%BC%EC%97%B4/">주열</a></li>
+<li><a href="/gooditmal/w/%EC%A3%BC%EC%B0%AC/">주찬</a></li>
+<li><a href="/gooditmal/w/%EC%A4%84/">줄</a></li>
+<li><a href="/gooditmal/w/%EC%A4%84%EA%B0%80%EB%91%90%EB%8B%A4/">줄가두다</a></li>
+<li><a href="/gooditmal/w/%EC%A4%84%EC%84%9D/">줄석</a></li>
+<li><a href="/gooditmal/w/%EC%A4%84%EC%85%88/">줄셈</a></li>
+<li><a href="/gooditmal/w/%EC%A4%84%EC%8C%88/">줄쌈</a></li>
+<li><a href="/gooditmal/w/%EC%A4%84%EC%9E%87%EB%8B%A4/">줄잇다</a></li>
+<li><a href="/gooditmal/w/%EC%A4%8C%2C_%EC%A3%BC%EA%B8%B0/">줌, 주기</a></li>
+<li><a href="/gooditmal/w/%EC%A5%90/">쥐</a></li>
+<li><a href="/gooditmal/w/%EC%A7%80%EB%8B%A4/">지다</a></li>
+<li><a href="/gooditmal/w/%EC%A7%80%EB%A9%B4/">지면</a></li>
+<li><a href="/gooditmal/w/%EC%A7%91%ED%84%B0/">집터</a></li>
+<li><a href="/gooditmal/w/%EC%A7%9A/">짚</a></li>
+<li><a href="/gooditmal/w/%EC%A7%9C%EA%BE%B8%EB%AF%B8%EB%8B%A4/">짜꾸미다</a></li>
+<li><a href="/gooditmal/w/%EC%A7%9D%EA%B3%A0%EB%A5%B4%EB%8B%A4/">짝고르다</a></li>
+<li><a href="/gooditmal/w/%EC%A7%9D%EB%B2%8C%EC%9D%B4%EB%8B%A4%2C_%EB%B2%8C%EC%9D%B4%EC%A7%9D/">짝벌이다, 벌이짝</a></li>
+<li><a href="/gooditmal/w/%EC%B0%8D/">찍</a></li>
+<li><a href="/gooditmal/w/%EC%B0%A7%EA%B8%B0/">찧기</a></li>
+<li><a href="/gooditmal/w/%EC%B0%BE%EB%B0%9B%EB%8B%A4/">찾받다</a></li>
+<li><a href="/gooditmal/w/%EC%B4%98%EB%B2%8C%EC%9D%B4%EB%8B%A4/">촘벌이다</a></li>
+<li><a href="/gooditmal/w/%EC%B9%98%EA%B8%B8/">치길</a></li>
+<li><a href="/gooditmal/w/%EC%B9%98%EB%84%98%EB%8B%A4/">치넘다</a></li>
+<li><a href="/gooditmal/w/%EC%B9%98%EB%B2%8C%EC%9D%B4%EB%8B%A4%2C_%EC%B9%98%EB%B2%8C%EC%9E%84/">치벌이다, 치벌임</a></li>
+<li><a href="/gooditmal/w/%EC%B9%B4%ED%94%84%EB%8B%A4/">카프다</a></li>
+<li><a href="/gooditmal/w/%EC%BF%B5%EC%B0%A2%EB%8B%A4/">쿵찢다</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EB%82%A8/">큰남</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EB%8F%84/">큰도</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EB%90%A8/">큰됨</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EB%9D%A0/">큰띠</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EB%AC%BC/">큰물</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EB%B2%BC/">큰벼</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EB%B6%88/">큰불</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EC%85%88/">큰셈</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%EC%8B%A0/">큰신</a></li>
+<li><a href="/gooditmal/w/%ED%81%B0%ED%9D%89/">큰흉</a></li>
+<li><a href="/gooditmal/w/%ED%82%A4%ED%83%9C%EA%B8%B0/">키태기</a></li>
+<li><a href="/gooditmal/w/%ED%84%B8%2C_%EA%B3%A8%ED%84%B8/">털, 골털</a></li>
+<li><a href="/gooditmal/w/%ED%86%A0/">토</a></li>
+<li><a href="/gooditmal/w/%ED%8B%80/">틀</a></li>
+<li><a href="/gooditmal/w/%ED%8B%80%EC%93%B0%EB%8B%A4%2C_%EC%93%B0%ED%8B%80/">틀쓰다, 쓰틀</a></li>
+<li><a href="/gooditmal/w/%ED%8C%8C%ED%99%88/">파홈</a></li>
+<li><a href="/gooditmal/w/%ED%8C%90%EC%9D%BC/">판일</a></li>
+<li><a href="/gooditmal/w/%ED%8C%A5%EB%AC%B8/">팥문</a></li>
+<li><a href="/gooditmal/w/%ED%8E%B4%EB%8B%A4/">펴다</a></li>
+<li><a href="/gooditmal/w/%ED%8F%AC/">포</a></li>
+<li><a href="/gooditmal/w/%ED%92%80%EB%AA%B8/">풀몸</a></li>
+<li><a href="/gooditmal/w/%ED%92%88%EB%84%8B/">품넋</a></li>
+<li><a href="/gooditmal/w/%ED%92%88%EB%AA%B8/">품몸</a></li>
+<li><a href="/gooditmal/w/%ED%92%88%ED%83%80%EB%8B%A4%2C_%ED%83%80%ED%92%88/">품타다, 타품</a></li>
+<li><a href="/gooditmal/w/%ED%92%88%ED%95%98%EB%8B%A4/">품하다</a></li>
+<li><a href="/gooditmal/w/%ED%95%8F%EC%A4%84/">핏줄</a></li>
+<li><a href="/gooditmal/w/%ED%95%98%EC%84%AD%EB%8B%A4/">하섭다</a></li>
+<li><a href="/gooditmal/w/%ED%95%99/">학</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C/">한</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EA%BC%B4%2C_%ED%95%9C%EB%A9%8B/">한꼴, 한멋</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EB%8C%80/">한대</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EB%B0%91/">한밑</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EB%B6%88/">한불</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EC%88%A0/">한술</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EC%9D%B8/">한인</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EC%A3%94%2C_%ED%95%9C%EC%A3%84%EB%8B%A4/">한죔, 한죄다</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EC%A4%84/">한줄</a></li>
+<li><a href="/gooditmal/w/%ED%95%9C%EC%A7%91/">한집</a></li>
+<li><a href="/gooditmal/w/%ED%96%89/">행</a></li>
+<li><a href="/gooditmal/w/%ED%98%9C/">혜</a></li>
+<li><a href="/gooditmal/w/%ED%98%B8/">호</a></li>
+<li><a href="/gooditmal/w/%ED%9C%98/">휘</a></li>
+<li><a href="/gooditmal/w/%ED%9D%89/">흉</a></li>
+<li><a href="/gooditmal/w/%ED%9D%A9%EC%98%B9/">흩옹</a></li>
+<li><a href="/gooditmal/w/%ED%9E%98%EA%B0%80%EB%8B%A4/">힘가다</a></li>
+<li><a href="/gooditmal/w/%ED%9E%98%EB%AA%AB/">힘몫</a></li>
+<li><a href="/gooditmal/w/%ED%9E%98%EC%A4%84%EC%9D%B4%EB%8B%A4/">힘줄이다</a></li>
+<li><a href="/gooditmal/w/%ED%9E%98%EC%B9%98%EB%8B%A4/">힘치다</a></li></ul></main></body></html>
