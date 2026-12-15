@@ -38,7 +38,50 @@ def url(w): return f"{BASE}/{DIR}/w/{quote(slug(w))}/"
 def sense_label(s):
     n = s.get("homonymNo")
     return f'{s.get("refWord","")}{n if n is not None else ""}'
+TRACK_JS = """<script>
+(function () {
+  var KEY = 'gooditmal-w-state';
+  var LIMIT = 24 * 60 * 60 * 1000;   // 복원 유효 시간: 하루
 
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        path: location.pathname,
+        scrollY: window.scrollY,
+        t: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function restore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || s.path !== location.pathname || !s.scrollY) return;
+      if (Date.now() - s.t > LIMIT) return;
+
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var type = nav ? nav.type : 'navigate';
+      var fromLink = document.referrer && document.referrer.indexOf(location.origin) === 0;
+      if (type === 'navigate' && fromLink) return;
+
+      window.scrollTo(0, s.scrollY);
+      requestAnimationFrame(function () { window.scrollTo(0, s.scrollY); });
+    } catch (e) {}
+  }
+
+  var timer = null;
+  window.addEventListener('scroll', function () {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; save(); }, 300);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') save();
+  });
+  window.addEventListener('pagehide', save);
+
+  window.addEventListener('load', function () { restore(); save(); });
+})();
+</script>"""
 PAGE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -65,7 +108,9 @@ main{{max-width:640px;margin:0 auto}} .ref{{font-weight:600;margin-right:6px}}
 {items}
 </ol>
 <p><a href="/gooditmal/">다른 낱말 검색하기</a></p>
-</main></body></html>
+</main>
+{track}
+</body></html>
 """
 
 os.makedirs(OUT, exist_ok=True)
@@ -81,7 +126,7 @@ for e in words:
     desc = f'{e["word"]}의 뜻과 대응 고유어: ' + ", ".join(dict.fromkeys(refs)) + (f" - {first}" if first else "")
     html = PAGE.format(title=escape(f'{e["word"]} 뜻 - 굳있말 큰말긃 고유어 사전'),
                        desc=escape(desc[:150]), canon=url(e["word"]),
-                       word=escape(e["word"]), items="\n".join(items))
+                       word=escape(e["word"]), items="\n".join(items), track=TRACK_JS)
     d = os.path.join(OUT, slug(e["word"]))
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fp: fp.write(html)
@@ -96,7 +141,7 @@ with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fp:
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
 <link rel="canonical" href="{BASE}/{DIR}/w/"><style>body{{margin:0;background:#fbeef0;color:#33232a;font-family:sans-serif}} h1,p{{text-align:center}} a{{color:#a0345a}} ul{{list-style:none;padding:0}} li{{background:#fff;border-radius:8px;padding:12px 20px;margin-bottom:10px}}</style></head>
 <body><main style="max-width:800px;margin:0 auto;padding:24px 16px"><h1>전체 단어 목록</h1>
-<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul>{links}</ul></main></body></html>''')
+<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul>{links}</ul></main>{TRACK_JS}</body></html>''')
 
 # 3) sitemap.xml
 all_urls = [f"{BASE}/{DIR}/", f"{BASE}/{DIR}/w/"] + urls
