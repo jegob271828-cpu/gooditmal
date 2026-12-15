@@ -13,22 +13,60 @@
 <meta property="og:url" content="https://jegob271828-cpu.github.io/gooditmal/w/%EC%96%B4%EB%91%A1%EB%84%8B/">
 <meta property="og:locale" content="ko_KR">
 <style>
-body{margin:0;padding:40px 16px;background:#fff9c4;color:#33291a;line-height:1.7;text-align:center;word-break:keep-all;overflow-wrap:break-word;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-main{max-width:640px;margin:0 auto}
-a{color:#7a5200}
-nav{font-size:.9rem}
-h1{font-size:2.6rem;margin:32px 0 24px;padding-bottom:14px;border-bottom:3px solid #e0a800}
-ol{list-style-position:inside;padding:0;text-align:left}
-li{background:#fff;border:1px solid #f0dc82;border-radius:12px;padding:18px 22px;margin-bottom:14px}
-.ref{font-weight:700;font-size:1.15rem;color:#7a5200}
-.def{display:block;margin-top:6px}
-</style>
+body{margin:0;padding:40px 16px;line-height:1.7;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+main{max-width:640px;margin:0 auto} .ref{font-weight:600;margin-right:6px}
+ body{background:#e3f2fd}</style>
 </head>
 <body><main>
 <nav><a href="/gooditmal/">굳있말 큰말긃 사전</a> &gt; <a href="/gooditmal/w/">단어 목록</a></nav>
 <h1>어둡넋</h1>
 <ol>
-<li><span class="ref">신명7</span><span class="def">신의 가호</span></li>
+<li><span class="ref">신명7</span>신의 가호</li>
 </ol>
 <p><a href="/gooditmal/">다른 낱말 검색하기</a></p>
-</main></body></html>
+</main>
+<script>
+(function () {
+  var KEY = 'gooditmal-w-state';
+  var LIMIT = 24 * 60 * 60 * 1000;   // 복원 유효 시간: 하루
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        path: location.pathname,
+        scrollY: window.scrollY,
+        t: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function restore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || s.path !== location.pathname || !s.scrollY) return;
+      if (Date.now() - s.t > LIMIT) return;
+
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var type = nav ? nav.type : 'navigate';
+      var fromLink = document.referrer && document.referrer.indexOf(location.origin) === 0;
+      if (type === 'navigate' && fromLink) return;
+
+      window.scrollTo(0, s.scrollY);
+      requestAnimationFrame(function () { window.scrollTo(0, s.scrollY); });
+    } catch (e) {}
+  }
+
+  var timer = null;
+  window.addEventListener('scroll', function () {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; save(); }, 300);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') save();
+  });
+  window.addEventListener('pagehide', save);
+
+  window.addEventListener('load', function () { restore(); save(); });
+})();
+</script>
+</body></html>

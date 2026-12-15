@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전체 단어 목록 - 굳있말 큰말긃 고유어 사전</title>
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
-<link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/"><style>body{margin:0;background:#ffe4ec;color:#33232a;font-family:sans-serif} h1,p{text-align:center} a{color:#a0345a} ul{list-style:none;padding:0} li{background:#fff;border-radius:8px;padding:12px 20px;margin-bottom:10px}</style></head>
+<link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/"><style>body{margin:0;background:#fbeef0;color:#33232a;font-family:sans-serif} h1,p{text-align:center} a{color:#a0345a} ul{list-style:none;padding:0} li{background:#fff;border-radius:8px;padding:12px 20px;margin-bottom:10px}</style></head>
 <body><main style="max-width:800px;margin:0 auto;padding:24px 16px"><h1>전체 단어 목록</h1>
 <p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul><li><a href="/gooditmal/w/%EA%B0%80%EA%B9%9D%EB%9C%B0/">가깝뜰</a></li>
 <li><a href="/gooditmal/w/%EA%B0%80%EB%8D%A5%EB%8B%A4/">가덥다</a></li>
@@ -347,7 +347,6 @@
       if (!s || s.path !== location.pathname || !s.scrollY) return;
       if (Date.now() - s.t > LIMIT) return;
 
-      // 링크를 눌러 새로 들어온 경우는 맨 위에서 시작, 다시 열기/새로고침일 때만 복원
       var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
       var type = nav ? nav.type : 'navigate';
       var fromLink = document.referrer && document.referrer.indexOf(location.origin) === 0;
@@ -358,7 +357,6 @@
     } catch (e) {}
   }
 
-  // 스크롤할 때(0.3초 간격으로 줄여서), 앱을 떠날 때 저장
   var timer = null;
   window.addEventListener('scroll', function () {
     if (timer) return;
@@ -369,6 +367,6 @@
   });
   window.addEventListener('pagehide', save);
 
-  window.addEventListener('load', restore);
+  window.addEventListener('load', function () { restore(); save(); });
 })();
 </script></body></html>
