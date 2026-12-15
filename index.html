@@ -262,14 +262,15 @@ for (var i = 2; i <= MAX_EXTRA; i++) names.push('words_' + pad2(i) + '.json');
     try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
   }
 
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify({
-        q: input.value,
-        scrollY: window.scrollY
-      }));
-    } catch (e) {}
-  }
+ function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      q: input.value,
+      scrollY: window.scrollY,
+      t: Date.now()
+    }));
+  } catch (e) {}
+}
 
   // 1) 검색창 값은 즉시 복원
   saved = read();
