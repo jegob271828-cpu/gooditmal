@@ -82,10 +82,7 @@ TRACK_JS = """<script>
   window.addEventListener('load', function () { restore(); save(); });
 })();
 </script>"""
-PAGE = """<!DOCTYPE html>
-<html lang="ko">
-<head>
-<script>
+LAST_JS = r"""<script>
 try {
   var p = location.pathname;
   if (/^\/gooditmal\/w\/[^/]+\/$/.test(p)) {
@@ -96,7 +93,12 @@ try {
   }
   sessionStorage.setItem('seen', '1');
 } catch (e) {}
-</script>
+</script>"""
+PAGE = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+{lastword}
+<meta charset="UTF-8">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
@@ -155,7 +157,7 @@ for e in words:
     desc = f'{e["word"]}의 뜻과 대응 고유어: ' + ", ".join(dict.fromkeys(refs)) + (f" - {first}" if first else "")
     html = PAGE.format(title=escape(f'{e["word"]} 뜻 - 굳있말 큰말긃 고유어 사전'),
                        desc=escape(desc[:150]), canon=url(e["word"]),
-                       word=escape(e["word"]), items="\n".join(items), track=TRACK_JS)
+                       word=escape(e["word"]), items="\n".join(items), track=TRACK_JS, lastword=LAST_JS)
     d = os.path.join(OUT, slug(e["word"]))
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fp: fp.write(html)
