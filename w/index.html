@@ -326,4 +326,49 @@
 <li><a href="/gooditmal/w/%ED%9E%98%EA%B0%80%EB%8B%A4/">힘가다</a></li>
 <li><a href="/gooditmal/w/%ED%9E%98%EB%AA%AB/">힘몫</a></li>
 <li><a href="/gooditmal/w/%ED%9E%98%EC%A4%84%EC%9D%B4%EB%8B%A4/">힘줄이다</a></li>
-<li><a href="/gooditmal/w/%ED%9E%98%EC%B9%98%EB%8B%A4/">힘치다</a></li></ul></main></body></html>
+<li><a href="/gooditmal/w/%ED%9E%98%EC%B9%98%EB%8B%A4/">힘치다</a></li></ul></main><script>
+(function () {
+  var KEY = 'gooditmal-w-state';
+  var LIMIT = 24 * 60 * 60 * 1000;   // 복원 유효 시간: 하루
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        path: location.pathname,
+        scrollY: window.scrollY,
+        t: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function restore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || s.path !== location.pathname || !s.scrollY) return;
+      if (Date.now() - s.t > LIMIT) return;
+
+      // 링크를 눌러 새로 들어온 경우는 맨 위에서 시작, 다시 열기/새로고침일 때만 복원
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var type = nav ? nav.type : 'navigate';
+      var fromLink = document.referrer && document.referrer.indexOf(location.origin) === 0;
+      if (type === 'navigate' && fromLink) return;
+
+      window.scrollTo(0, s.scrollY);
+      requestAnimationFrame(function () { window.scrollTo(0, s.scrollY); });
+    } catch (e) {}
+  }
+
+  // 스크롤할 때(0.3초 간격으로 줄여서), 앱을 떠날 때 저장
+  var timer = null;
+  window.addEventListener('scroll', function () {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; save(); }, 300);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') save();
+  });
+  window.addEventListener('pagehide', save);
+
+  window.addEventListener('load', restore);
+})();
+</script></body></html>
