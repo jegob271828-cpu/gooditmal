@@ -85,6 +85,18 @@ TRACK_JS = """<script>
 PAGE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>
+try {
+  var p = location.pathname;
+  if (/^\/gooditmal\/w\/[^/]+\/$/.test(p)) {
+    localStorage.setItem('lastWord', p);
+  } else if (p === '/gooditmal/' && !sessionStorage.getItem('seen')) {
+    var last = localStorage.getItem('lastWord');
+    if (last) location.replace(last);
+  }
+  sessionStorage.setItem('seen', '1');
+} catch (e) {}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
