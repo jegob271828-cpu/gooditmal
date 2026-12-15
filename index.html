@@ -235,7 +235,8 @@ for (var i = 2; i <= MAX_EXTRA; i++) names.push('words_' + pad2(i) + '.json');
     } else {
       setStatus('', false);
     }
-    if (input.value.trim()) runSearch();
+    if (window.onDictLoaded) window.onDictLoaded();
+    else if (input.value.trim()) runSearch();
   }).catch(function (err) {
     console.error('사전 로드 실패:', err);
     setStatus('불러오기 실패: ' + err.message, true);
@@ -252,9 +253,51 @@ for (var i = 2; i <= MAX_EXTRA; i++) names.push('words_' + pad2(i) + '.json');
   </ul>
   <p><a href="/gooditmal/w/">전체 단어 목록 보기</a></p>
 </footer>
-  <script>
+<script>
 (function () {
-  const KEY = 'gooditmal-state';
+  var KEY = 'gooditmal-state';
+  var saved = null;
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        q: input.value,
+        scrollY: window.scrollY
+      }));
+    } catch (e) {}
+  }
+
+  // 1) 검색창 값은 즉시 복원
+  saved = read();
+  if (saved && saved.q) input.value = saved.q;
+
+  // 2) 사전 로딩이 끝난 뒤 검색 실행 + 스크롤 복원
+  window.onDictLoaded = function () {
+    if (input.value.trim()) {
+      runSearch();
+      var y = saved && saved.scrollY;
+      if (y) requestAnimationFrame(function () { window.scrollTo(0, y); });
+    }
+  };
+
+  // 3) 저장 시점: 입력할 때, 검색할 때, 앱을 떠날 때
+  input.addEventListener('input', save);
+  form.addEventListener('submit', save);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') save();
+  });
+  window.addEventListener('pagehide', save);
+
+  // 4) 뒤로가기 캐시로 돌아올 때 (페이지가 그대로 살아있으면 따로 할 일 없음)
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && loaded && input.value.trim() && !results.querySelector('.entry')) runSearch();
+  });
+})();
+</script>
 
   function save() {
     try {
