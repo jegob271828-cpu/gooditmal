@@ -299,40 +299,6 @@ for (var i = 2; i <= MAX_EXTRA; i++) names.push('words_' + pad2(i) + '.json');
   });
 })();
 </script>
-
-  function save() {
-    try {
-      const state = { scrollY: window.scrollY, fields: {} };
-      document.querySelectorAll('input[id], select[id], textarea[id]').forEach(el => {
-        state.fields[el.id] = el.type === 'checkbox' ? el.checked : el.value;
-      });
-      sessionStorage.setItem(KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  function restore() {
-    try {
-      const raw = sessionStorage.getItem(KEY);
-      if (!raw) return;
-      const state = JSON.parse(raw);
-      Object.entries(state.fields || {}).forEach(([id, v]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (el.type === 'checkbox') el.checked = v;
-        else el.value = v;
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-      });
-      window.scrollTo(0, state.scrollY || 0);
-    } catch (e) {}
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') save();
-  });
-  window.addEventListener('pagehide', save);
-  window.addEventListener('load', restore);
-})();
-</script>
  <style>
   body { margin: 0; background: #e6f1ec; color: #1f2d28; font-family: sans-serif; }
   main { max-width: 800px; margin: 0 auto; padding: 48px 16px 0; }
