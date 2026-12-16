@@ -42,12 +42,11 @@ def sense_label(s):
 TRACK_JS = """<script>
 (function () {
   var KEY = 'gooditmal-w-state';
-  var LIMIT = 24 * 60 * 60 * 1000;   // 복원 유효 시간: 하루
 
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        path: location.pathname,
+        path: location.pathname + location.hash,
         scrollY: window.scrollY,
         t: Date.now()
       }));
@@ -56,17 +55,15 @@ TRACK_JS = """<script>
 
   function restore() {
     try {
+      var fresh = !sessionStorage.getItem('opened');
+      sessionStorage.setItem('opened', '1');
       var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (!s || s.path !== location.pathname || !s.scrollY) return;
-      if (Date.now() - s.t > LIMIT) return;
+      if (!s || s.path !== location.pathname + location.hash || !s.scrollY) return;
 
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      var type = nav ? nav.type : 'navigate';
-      var fromLink = document.referrer && document.referrer.indexOf(location.origin) === 0;
-      if (type === 'navigate' && fromLink) return;
+      var nav = performance.getEntriesByType('navigation')[0];
+      if (!fresh && nav && nav.type === 'navigate') return;
 
       window.scrollTo(0, s.scrollY);
-      requestAnimationFrame(function () { window.scrollTo(0, s.scrollY); });
     } catch (e) {}
   }
 
@@ -79,7 +76,6 @@ TRACK_JS = """<script>
     if (document.visibilityState === 'hidden') save();
   });
   window.addEventListener('pagehide', save);
-
   window.addEventListener('load', function () { restore(); save(); });
 })();
 </script>"""
