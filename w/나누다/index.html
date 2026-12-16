@@ -45,7 +45,9 @@ li{counter-increment:n;padding:14px 0;border-bottom:1px solid #e3eee9;text-align
 li:last-child{border-bottom:0}
 li::before{content:counter(n) ".";margin-right:8px;font-weight:700;color:#2f7d62}
 .ref{display:inline-block;margin-right:8px;padding:2px 12px;font-weight:700;color:#1f5c47;
-  background:#e6f1ec;border-radius:999px}
+  background:#e6f1ec;border-radius:999px}li{position:relative;padding-left:calc(1.8em + 12px)}
+li::before{position:absolute;left:0}
+.ref{margin-left:-12px}
 .more{margin-top:28px}
 .more a{display:inline-block;padding:12px 24px;color:#fff;background:#2f7d62;border-radius:8px}
 .more a:hover{text-decoration:none;background:#1f5c47}
