@@ -84,16 +84,21 @@ TRACK_JS = """<script>
 })();
 </script>"""
 LAST_JS = r"""<script>
-try {
-  var p = location.pathname;
-  if (/^\/gooditmal\/w\/[^/]+\/$/.test(p)) {
-    localStorage.setItem('lastWord', p);
-  } else if (p === '/gooditmal/' && !sessionStorage.getItem('seen')) {
+(function () {
+  try {
+    var p = location.pathname;
     var last = localStorage.getItem('lastWord');
-    if (last) location.replace(last);
-  }
-  sessionStorage.setItem('seen', '1');
-} catch (e) {}
+    var first = !sessionStorage.getItem('seen');
+    sessionStorage.setItem('seen', '1');
+    if (first && p === '/gooditmal/' && !location.search && last && last !== p) {
+      location.replace(last);
+      return;
+    }
+    window.addEventListener('pageshow', function () {
+      try { localStorage.setItem('lastWord', location.pathname); } catch (e) {}
+    });
+  } catch (e) {}
+})();
 </script>"""
 PAGE = """<!DOCTYPE html>
 <html lang="ko">
@@ -168,7 +173,7 @@ with open(os.path.join(DIR, "jaeum-index.html"), encoding="utf-8") as fp:
     JAUM = fp.read()
 links = "\n".join(f'<li><a href="/gooditmal/w/{quote(slug(e["word"]))}/">{escape(e["word"])}</a></li>' for e in words)
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fp:
-    fp.write(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+    fp.write(f'''<!DOCTYPE html><html lang="ko"><head>{LAST_JS}<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전체 단어 목록 - 굳있말 큰말긃 고유어 사전</title>
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
