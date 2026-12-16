@@ -53,17 +53,12 @@ TRACK_JS = """<script>
     } catch (e) {}
   }
 
-  function restore() {
+    function restore() {
     try {
-      var fresh = !sessionStorage.getItem('opened');
-      sessionStorage.setItem('opened', '1');
       var s = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!s || s.path !== location.pathname + location.hash || !s.scrollY) return;
-
-      var nav = performance.getEntriesByType('navigation')[0];
-      if (!fresh && nav && nav.type === 'navigate') return;
-
-      window.scrollTo(0, s.scrollY);
+      history.scrollRestoration = 'manual';
+      setTimeout(function () { window.scrollTo(0, s.scrollY); }, 100);
     } catch (e) {}
   }
 
@@ -76,7 +71,7 @@ TRACK_JS = """<script>
     if (document.visibilityState === 'hidden') save();
   });
   window.addEventListener('pagehide', save);
-  window.addEventListener('load', function () { restore(); save(); });
+  window.addEventListener('load', function () { restore(); });
 })();
 </script>"""
 LAST_JS = r"""<script>
