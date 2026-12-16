@@ -94,9 +94,11 @@ LAST_JS = r"""<script>
       location.replace(last);
       return;
     }
-    window.addEventListener('pageshow', function () {
-      try { localStorage.setItem('lastWord', location.pathname); } catch (e) {}
-    });
+        function remember() {
+      try { localStorage.setItem('lastWord', location.pathname + location.hash); } catch (e) {}
+    }
+    window.addEventListener('pageshow', remember);
+    window.addEventListener('hashchange', remember);
   } catch (e) {}
 })();
 </script>"""
