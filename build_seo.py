@@ -1,11 +1,12 @@
 import json, glob, os, re, unicodedata
+from datetime import date
 from html import escape
 from urllib.parse import quote
 
 BASE = "https://jegob271828-cpu.github.io"
 DIR = "gooditmal"
 OUT = os.path.join(DIR, "w")
-TODAY = "2026-12-11"
+TODAY = date.today().isoformat()
 
 def norm(s): return unicodedata.normalize("NFC", str(s))
 
@@ -163,6 +164,8 @@ for e in words:
     urls.append(url(e["word"]))
 
 # 2) 전체 단어 목록 페이지 (내부 링크용)
+with open(os.path.join(DIR, "jaeum-index.html"), encoding="utf-8") as fp:
+    JAUM = fp.read()
 links = "\n".join(f'<li><a href="/gooditmal/w/{quote(slug(e["word"]))}/">{escape(e["word"])}</a></li>' for e in words)
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fp:
     fp.write(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
@@ -171,7 +174,7 @@ with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fp:
 <meta name="description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
 <link rel="canonical" href="{BASE}/{DIR}/w/"><style>body{{margin:0;background:#fbeef0;color:#33232a;font-family:sans-serif}} h1,p{{text-align:center}} a{{color:#a0345a}} ul{{list-style:none;padding:0}} li{{background:#fff;border-radius:8px;padding:12px 20px;margin-bottom:10px}}</style></head>
 <body><main style="max-width:800px;margin:0 auto;padding:24px 16px"><h1>전체 단어 목록</h1>
-<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul>{links}</ul></main>{TRACK_JS}</body></html>''')
+<p><a href="/gooditmal/">사전 검색으로 돌아가기</a></p><ul>{links}</ul></main>{JAUM}{TRACK_JS}</body></html>''')
 
 # 3) sitemap.xml
 all_urls = [f"{BASE}/{DIR}/", f"{BASE}/{DIR}/w/"] + urls
