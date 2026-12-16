@@ -118,7 +118,7 @@ nav{{font-size:.9rem;color:#6b8a7d}}
 h1{{margin:20px 0 24px;font-size:2.2rem;color:#1f5c47}}
 .box{{background:#fff;border-radius:16px;padding:12px 24px;box-shadow:0 6px 20px rgba(31,92,71,.12)}}
 ol{{list-style:none;margin:0;padding:0;counter-reset:n}}
-li{{counter-increment:n;padding:14px 0;border-bottom:1px solid #e3eee9}}
+li{{counter-increment:n;padding:14px 0;border-bottom:1px solid #e3eee9;text-align:left}}
 li:last-child{{border-bottom:0}}
 li::before{{content:counter(n) ".";margin-right:8px;font-weight:700;color:#2f7d62}}
 .ref{{display:inline-block;margin-right:8px;padding:2px 12px;font-weight:700;color:#1f5c47;
