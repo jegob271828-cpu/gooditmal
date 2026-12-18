@@ -34,13 +34,24 @@
       ]
     },
     {
-      "word": "촘벌이다",
+      "word": "벌이다, 늘어서다",
       "senses": [
         {
           "id": 1,
           "refWord": "나열",
           "homonymNo": 2,
-          "definition": "죽 벌여 놓음. 또는 죽 벌여 있음. 나란히 줄을 지음."
+          "definition": "죽 벌여 놓음. 또는 죽 벌여 있음."
+        }
+      ]
+    },
+    {
+      "word": "촘줄짓다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "나열",
+          "homonymNo": 2,
+          "definition": "나란히 줄을 지음."
         }
       ]
     },
