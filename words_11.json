@@ -1,0 +1,521 @@
+{
+  "entries": [
+    {
+      "word": "말돌다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "회의",
+          "homonymNo": 1,
+          "definition": "주관자가 기안한 것을 관계자들에게 돌려 의견을 묻거나 동의를 구함."
+        }
+      ]
+    },
+    {
+      "word": "품맞다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "회의",
+          "homonymNo": 2,
+          "definition": "뜻을 알아챔. 마음에 맞음. [언어] 한자 육서의 하나. 둘 이상의 한자를 합하고 그 뜻도 합성하여 글자를 만드는 방법이다. ‘日’과 ‘月’을 합하여 ‘明’ 자를 만들어 ‘밝다’는 뜻을 나타내는 것 따위이다."
+        }
+      ]
+    },
+    {
+      "word": "말모으다, 말장",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "회의",
+          "homonymNo": 3,
+          "definition": "여럿이 모여 의논함. 또는 그런 모임. 어떤 사항을 여럿이 모여 의견을 교환하여 의논하는 기관."
+        }
+      ]
+    },
+    {
+      "word": "품헤매다, 품헤맴",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "회의",
+          "homonymNo": 4,
+          "definition": "의심을 품음. 또는 마음속에 품고 있는 의심. [철학] 충분한 근거가 없기 때문에 판단을 보류하거나 중지하고 있는 상태. [철학] 상식적으로 자명한 일이나 전통적인 권위를 긍정하지 아니하고, 부정적인 태도로 의심하여 보는 일. 이러한 태도는 철학적 정신의 근본이 된다."
+        }
+      ]
+    },
+    {
+      "word": "말뜻",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "논의",
+          "homonymNo": 1,
+          "definition": "논하는 말이나 글의 뜻이나 의도."
+        }
+      ]
+    },
+    {
+      "word": "말둥글다, 둥글말",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "논의",
+          "homonymNo": 2,
+          "definition": "어떤 문제에 대하여 서로 의견을 내어 토의함. 또는 그런 토의."
+        }
+      ]
+    },
+    {
+      "word": "괴롭다, 괴로움",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "곤란",
+          "homonymNo": 1,
+          "definition": "사정이 몹시 딱하고 어려움. 또는 그런 일."
+        }
+      ]
+    },
+    {
+      "word": "밝낳다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "발명",
+          "homonymNo": 1,
+          "definition": "아직까지 없던 기술이나 물건을 새로 생각하여 만들어 냄."
+        }
+      ]
+    },
+    {
+      "word": "밝히다, 밝힘",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "발명",
+          "homonymNo": 2,
+          "definition": "죄나 잘못이 없음을 말하여 밝힘. 또는 그런 말. 경서의 뜻 따위를 스스로 깨달아서 밝힘."
+        }
+      ]
+    },
+    {
+      "word": "바꾸다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "개화",
+          "homonymNo": 1,
+          "definition": "나쁜 것을 고쳐 착한 것을 좇음."
+        }
+      ]
+    },
+    {
+      "word": "만들불",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "개화",
+          "homonymNo": 2,
+          "definition": "[역사] 조선 시대에, 궁중과 지방의 각 관아에서 보관하던 불씨를 계절마다 새 불로 갈아 주던 행사. 해마다 서울에서는 내병조가, 지방에서는 고을의 수령이 입춘, 입하, 입추, 입동 때와 6월의 토왕일에 나무를 비벼 새 불씨를 만들어 각 궁전과 관아, 그리고 대신들의 집에 나누어 주었다."
+        }
+      ]
+    },
+    {
+      "word": "되열다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "개화",
+          "homonymNo": 3,
+          "definition": "사람의 지혜가 열려 새로운 사상, 문물, 제도 따위를 가지게 됨. [역사] 조선 시대에, 갑오개혁으로 정치 제도를 근대적으로 개혁한 일."
+        }
+      ]
+    },
+    {
+      "word": "꽃피다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "개화",
+          "homonymNo": 4,
+          "definition": "풀이나 나무의 꽃이 핌. 문화나 예술 따위가 한창 번영함을 비유적으로 이르는 말."
+        }
+      ]
+    },
+    {
+      "word": "살갗",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 1,
+          "definition": "사람이나 동물의 몸을 싸고 있는 살이나 살가죽."
+        }
+      ]
+    },
+    {
+      "word": "낳사",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 2,
+          "definition": "기생이나 몸 파는 여자들의 영업을 돌보아 주면서 얻어먹고 지내는 사내."
+        }
+      ]
+    },
+    {
+      "word": "넘어지서다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 3,
+          "definition": "일어섰다 넘어졌다 함."
+        }
+      ]
+    },
+    {
+      "word": "주적다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 4,
+          "definition": "사무를 인계할 때에 중기에 기록함."
+        }
+      ]
+    },
+    {
+      "word": "글집",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 5,
+          "definition": "예전에, 문서를 보관하던 곳."
+        }
+      ]
+    },
+    {
+      "word": "적긃",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 6,
+          "definition": "물건의 출납이나 돈의 수지 계산을 적어 두는 책."
+        }
+      ]
+    },
+    {
+      "word": "맡기다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 7,
+          "definition": "물건을 줌. 의지하거나 부탁함."
+        }
+      ]
+    },
+    {
+      "word": "붙부치다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 8,
+          "definition": "자선 사업이나 공공사업을 돕기 위하여 돈이나 물건 따위를 대가 없이 내놓음."
+        }
+      ]
+    },
+    {
+      "word": "나누터",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 9,
+          "definition": "기초가 되는 부분."
+        }
+      ]
+    },
+    {
+      "word": "뒤속이다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 10,
+          "definition": "속이고 배반함."
+        }
+      ]
+    },
+    {
+      "word": "낳틀",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기부",
+          "homonymNo": 13,
+          "definition": "베를 짜는 여자."
+        }
+      ]
+    },
+    {
+      "word": "밉꺼리다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기증",
+          "homonymNo": 1,
+          "definition": "싫어하고 미워함."
+        }
+      ]
+    },
+    {
+      "word": "찌힘",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기증",
+          "homonymNo": 2,
+          "definition": "온몸에 열이 나고 코가 마르며 숨결이 급하고 콧김이 뜨거운 병."
+        }
+      ]
+    },
+    {
+      "word": "주부치다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기증",
+          "homonymNo": 3,
+          "definition": "선물이나 기념으로 남에게 물품을 거저 줌."
+        }
+      ]
+    },
+    {
+      "word": "주다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "증여",
+          "homonymNo": 1,
+          "definition": "물품 따위를 선물로 줌. [법률] 당사자의 일방이 자기의 재산을 무상으로 상대편에게 줄 의사를 표시하고 상대편이 이를 승낙함으로써 성립하는 계약."
+        }
+      ]
+    },
+    {
+      "word": "이놀다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "증유",
+          "homonymNo": 1,
+          "definition": "지난날 어떤 곳에 들러 구경하며 놂."
+        }
+      ]
+    },
+    {
+      "word": "많젖",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "증유",
+          "homonymNo": 2,
+          "definition": "[한의] 해산 후에 젖이 울체된 병증. 젖분비가 너무 많거나 또는 갓난아기가 젖을 잘 빨지 못하여 젖이 딴딴해지고 아프며 열이 나기도 한다."
+        }
+      ]
+    },
+    {
+      "word": "주남기다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "증유",
+          "homonymNo": 3,
+          "definition": "물품 따위를 선물로 줌."
+        }
+      ]
+    },
+    {
+      "word": "꾀하다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 1,
+          "definition": "어떤 일을 이루려고 꾀함. 또는 그런 계획이나 행동."
+        }
+      ]
+    },
+    {
+      "word": "새롭길",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 2,
+          "definition": "기발한 방법."
+        }
+      ]
+    },
+    {
+      "word": "빌다, 빎",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 3,
+          "definition": "인간보다 능력이 뛰어나다고 생각하는 어떠한 절대적 존재에게 빎. 또는 그런 의식."
+        }
+      ]
+    },
+    {
+      "word": "힘자",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 4,
+          "definition": "기개와 도량을 아울러 이르는 말."
+        }
+      ]
+    },
+    {
+      "word": "숨길",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 5,
+          "definition": "[의학] 호흡할 때 공기가 지나가는 길. 콧구멍, 코안, 인두, 후두, 기관, 기관지로 이루어져 있다."
+        }
+      ]
+    },
+    {
+      "word": "몇자",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 6,
+          "definition": "몇 번. 몇 도."
+        }
+      ]
+    },
+    {
+      "word": "때꾀하다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 7,
+          "definition": "때를 정하여 꾀함."
+        }
+      ]
+    },
+    {
+      "word": "돌길",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 8,
+          "definition": "바둑이나 장기를 둘 때의 예절. 바둑이나 장기를 두는 기술."
+        }
+      ]
+    },
+    {
+      "word": "키섬",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 9,
+          "definition": "[지명] 전라남도 신안군 상의면에 속하는 섬. 면적은 0.21㎢."
+        }
+      ]
+    },
+    {
+      "word": "꾀바라다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 10,
+          "definition": "바라는 것을 이루려고 꾀함."
+        }
+      ]
+    },
+    {
+      "word": "말걷",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기도",
+          "homonymNo": 11,
+          "definition": "예전에, 기병과 보병을 아울러 이르던 말."
+        }
+      ]
+    },
+    {
+      "word": "물감",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "수시",
+          "homonymNo": 1,
+          "definition": "감의 하나. 모양이 좀 길둥글며 물이 많고 맛이 달다."
+        }
+      ]
+    },
+    {
+      "word": "보지키다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "수시",
+          "homonymNo": 2,
+          "definition": "지키어서 봄."
+        }
+      ]
+    },
+    {
+      "word": "짐거두다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "수시",
+          "homonymNo": 3,
+          "definition": "시신을 거둠. 시신이 굳기 전에 정성을 다하여 몸을 바로잡음."
+        }
+      ]
+    },
+    {
+      "word": "베풀다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "수시",
+          "homonymNo": 4,
+          "definition": "가르침을 주거나 받음."
+        }
+      ]
+    },
+    {
+      "word": "따르때",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "수시",
+          "homonymNo": 5,
+          "definition": "일정하게 정하여 놓은 때 없이 그때그때 상황에 따름."
+        }
+      ]
+    }
+  ]
+}
