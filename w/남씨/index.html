@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function () {
+  try {
+    var p = location.pathname;
+    var last = localStorage.getItem('lastWord');
+    var first = !sessionStorage.getItem('seen');
+    sessionStorage.setItem('seen', '1');
+    if (first && p === '/gooditmal/' && !location.search && last && last !== p) {
+      location.replace(last);
+      return;
+    }
+        function remember() {
+      try { localStorage.setItem('lastWord', location.pathname + location.hash); } catch (e) {}
+    }
+    window.addEventListener('pageshow', remember);
+    window.addEventListener('hashchange', remember);
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>남씨 뜻 - 굳있말 큰말긃 고유어 사전</title>
+<meta name="description" content="남씨의 뜻과 대응 고유어: 고유4 - 죽은 남편이 남긴 자식. 부모에게 버림받은 자식.">
+<link rel="canonical" href="https://jegob271828-cpu.github.io/gooditmal/w/%EB%82%A8%EC%94%A8/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="굳있말 큰말긃">
+<meta property="og:title" content="남씨 뜻 - 굳있말 큰말긃 고유어 사전">
+<meta property="og:description" content="남씨의 뜻과 대응 고유어: 고유4 - 죽은 남편이 남긴 자식. 부모에게 버림받은 자식.">
+<meta property="og:url" content="https://jegob271828-cpu.github.io/gooditmal/w/%EB%82%A8%EC%94%A8/">
+<meta property="og:locale" content="ko_KR">
+<style>
+body{margin:0;padding:40px 16px;background:#e6f1ec;color:#1f2d28;line-height:1.7;text-align:center;
+  font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+main{max-width:640px;margin:0 auto}
+a{color:#2f7d62;text-decoration:none}
+a:hover{text-decoration:underline}
+nav{font-size:.9rem;color:#6b8a7d}
+h1{margin:20px 0 24px;font-size:2.2rem;color:#1f5c47}
+.box{background:#fff;border-radius:16px;padding:12px 24px;box-shadow:0 6px 20px rgba(31,92,71,.12)}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+li{counter-increment:n;padding:14px 0;border-bottom:1px solid #e3eee9;text-align:left}
+li:last-child{border-bottom:0}
+li::before{content:counter(n) ".";margin-right:8px;font-weight:700;color:#2f7d62}
+.ref{display:inline-block;margin-right:8px;padding:2px 12px;font-weight:700;color:#1f5c47;
+  background:#e6f1ec;border-radius:999px}li{position:relative;padding-left:calc(1.8em + 12px)}
+li::before{position:absolute;left:0}
+.ref{margin-left:-12px}
+.more{margin-top:28px}
+.more a{display:inline-block;padding:12px 24px;color:#fff;background:#2f7d62;border-radius:8px}
+.more a:hover{text-decoration:none;background:#1f5c47}
+</style>
+</head>
+<body><main>
+<nav><a href="/gooditmal/">굳있말 큰말긃 사전</a> &gt; <a href="/gooditmal/w/">단어 목록</a></nav>
+<h1>남씨</h1>
+<div class="box">
+<ol>
+<li><span class="ref">고유4</span>죽은 남편이 남긴 자식. 부모에게 버림받은 자식.</li>
+</ol>
+</div>
+<p class="more"><a href="/gooditmal/w/" onclick="if (history.length > 1) { history.back(); return false; }">돌아가기</a></p>
+</main>
+<script>
+(function () {
+  var KEY = 'gooditmal-w-state';
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        path: location.pathname + location.hash,
+        scrollY: window.scrollY,
+        t: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+    function restore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || s.path !== location.pathname + location.hash || !s.scrollY) return;
+      history.scrollRestoration = 'manual';
+      setTimeout(function () { window.scrollTo(0, s.scrollY); }, 100);
+    } catch (e) {}
+  }
+
+  var timer = null;
+  window.addEventListener('scroll', function () {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; save(); }, 300);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') save();
+  });
+  window.addEventListener('pagehide', save);
+  window.addEventListener('load', function () { restore(); });
+})();
+</script>
+</body></html>
