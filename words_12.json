@@ -1,0 +1,367 @@
+{
+  "entries": [
+    {
+      "word": "쇳길",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "철길",
+          "homonymNo": 1,
+          "definition": "침목 위에 철제의 궤도를 설치하고, 그 위로 차량을 운전하여 여객과 화물을 운송하는 시설."
+        }
+      ]
+    },
+    {
+      "word": "인밥",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "주식",
+          "homonymNo": 1,
+          "definition": "밥이나 빵과 같이 끼니에 주로 먹는 음식. 쌀, 보리, 밀 따위와 같이 식생활에서 주가 되는 음식물."
+        }
+      ]
+    },
+    {
+      "word": "대틀",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "주식",
+          "homonymNo": 2,
+          "definition": "[건설] 그리스, 로마 건축 따위의 서양 고전주의 건축에서 기둥과 그 상부의 수평 부위의 결합 방식."
+        }
+      ]
+    },
+    {
+      "word": "동틀",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "주식",
+          "homonymNo": 3,
+          "definition": "[경제] 주식회사의 자본을 구성하는 단위. [경제] 주주의 출자에 대하여 교부하는 유가 증권."
+        }
+      ]
+    },
+    {
+      "word": "밥술",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "주식",
+          "homonymNo": 4,
+          "definition": "술과 밥을 아울러 이르는 말."
+        }
+      ]
+    },
+    {
+      "word": "낮밥",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "주식",
+          "homonymNo": 5,
+          "definition": "점심에 끼니로 먹는 밥."
+        }
+      ]
+    },
+    {
+      "word": "심불리다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "주식",
+          "homonymNo": 6,
+          "definition": "[매체] 활자 주식기로 주조와 식자를 한꺼번에 하는 일."
+        }
+      ]
+    },
+    {
+      "word": "어리다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "유치",
+          "homonymNo": 1,
+          "definition": "나이가 어리다. 수준이 낮거나 미숙하다."
+        }
+      ]
+    },
+    {
+      "word": "작나",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "유치",
+          "homonymNo": 2,
+          "definition": "어린 나이."
+        }
+      ]
+    },
+    {
+      "word": "까말하다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "유치",
+          "homonymNo": 3,
+          "definition": "[불교] 부처나 보살을 청할 때 그 까닭을 먼저 말하는 일."
+        }
+      ]
+    },
+    {
+      "word": "젖니",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "유치",
+          "homonymNo": 4,
+          "definition": "유아기에 사용한 뒤 갈게 되어 있는 이. 출생 후 6개월부터 시작하여 3세 전에 모두 나며, 다섯 종류로 상하ㆍ좌우 4개씩 모두 20개이다."
+        }
+      ]
+    },
+    {
+      "word": "멀볕",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "유치",
+          "homonymNo": 5,
+          "definition": "그윽한 경치."
+        }
+      ]
+    },
+    {
+      "word": "밭두다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "유치",
+          "homonymNo": 6,
+          "definition": "남의 물건을 맡아 둠. [법률] 형사 소송법에서, 피고인의 정신 또는 신체에 관한 감정이 필요할 때에 법원이 기간을 정하여 피고인을 병원 따위의 적당한 장소에 두는 일."
+        }
+      ]
+    },
+    {
+      "word": "꾀부르다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "유치",
+          "homonymNo": 7,
+          "definition": "꾀어서 데려옴. 행사나 사업 따위를 이끌어 들임."
+        }
+      ]
+    },
+    {
+      "word": "길알리다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 1,
+          "definition": "중대한 일을 치른 뒤에 그 내용을 사당이나 신명에게 고함."
+        }
+      ]
+    },
+    {
+      "word": "알리다, 알림",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 2,
+          "definition": "어떤 사실을 널리 알려서 깨우쳐 줌. [역사] 일정한 직위를 가진 행정관이 일반 백성에게 어떤 사실을 널리 알리던 일. 또는 그런 내용."
+        }
+      ]
+    },
+    {
+      "word": "굳있다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 3,
+          "definition": "본래부터 가지고 있는 특유한 것."
+        }
+      ]
+    },
+    {
+      "word": "남씨",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 4,
+          "definition": "죽은 남편이 남긴 자식. 부모에게 버림받은 자식."
+        }
+      ]
+    },
+    {
+      "word": "옹많다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 5,
+          "definition": "만든 그릇의 모양새가 바르지 못하고 뒤틀리거나 찌그러져 볼품이 없다."
+        }
+      ]
+    },
+    {
+      "word": "멀놀다, 큰놀",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 6,
+          "definition": "세속을 떠나 한가롭게 노니는 것. 성대한 놀이."
+        }
+      ]
+    },
+    {
+      "word": "높꾀",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 7,
+          "definition": "좋은 계책이나 뛰어난 책략."
+        }
+      ]
+    },
+    {
+      "word": "기름",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 8,
+          "definition": "등잔에 쓰는 기름."
+        }
+      ]
+    },
+    {
+      "word": "살찌다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유",
+          "homonymNo": 9,
+          "definition": "기름지고 살지다. 땅이 기름지고 걸다."
+        }
+      ]
+    },
+    {
+      "word": "굳있말",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고유어",
+          "homonymNo": 1,
+          "definition": "[언어] 해당 언어에 본디부터 있던 말이나 그것에 기초하여 새로 만들어진 말. 국어에서는 ‘아버지’, ‘어머니’, ‘하늘’, ‘땅’ 따위가 있다. [언어] 어떤 고장 고유의 독특한 말."
+        }
+      ]
+    },
+    {
+      "word": "일곳",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 1,
+          "definition": "마을이나 지방, 산천, 지역 따위의 이름."
+        }
+      ]
+    },
+    {
+      "word": "울땅",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 2,
+          "definition": "[지구] 오랫동안 누적된 변형 에너지가 갑자기 방출되면서 지각이 흔들리는 일. 지학에서는, 지구 내부의 한 곳에서 급격한 움직임이 일어나 그곳에서 지진파가 시작되어 지표까지 전하여지는 일을 이른다."
+        }
+      ]
+    },
+    {
+      "word": "일알다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 3,
+          "definition": "이름이 널리 알려져 있음."
+        }
+      ]
+    },
+    {
+      "word": "한알다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 4,
+          "definition": "천명을 앎. 쉰 살의 나이를 달리 이르는 말. 공자가 나이 쉰 살에 천명을 알았다는 데서 유래한다."
+        }
+      ]
+    },
+    {
+      "word": "한맡다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 5,
+          "definition": "[종교 일반] 대종교에서, 조식을 마음대로 하는 일."
+        }
+      ]
+    },
+    {
+      "word": "손부르다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 6,
+          "definition": "여러 사람 가운데 누구의 이름을 지정하여 가리킴."
+        }
+      ]
+    },
+    {
+      "word": "손부리다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 7,
+          "definition": "지정하여 명령함."
+        }
+      ]
+    },
+    {
+      "word": "새기글",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 9,
+          "definition": "비석이나 종 따위에 새긴 글."
+        }
+      ]
+    },
+    {
+      "word": "밝물",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "지명",
+          "homonymNo": 10,
+          "definition": "날이 밝기를 기다린다는 뜻으로, 날이 샐 무렵을 이르는 말."
+        }
+      ]
+    }
+  ]
+}
