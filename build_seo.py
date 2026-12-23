@@ -178,7 +178,12 @@ with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fp:
 
 # 3) sitemap.xml
 all_urls = [f"{BASE}/{DIR}/", f"{BASE}/{DIR}/w/"] + urls
-with open("sitemap.xml", "w", encoding="utf-8") as fp:
+for path in ["sitemap.xml", os.path.join(DIR, "sitemap.xml")]:
+    with open(path, "w", encoding="utf-8") as fp:
+        fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in all_urls:
+            fp.write(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n")
+        fp.write("</urlset>\n")
     fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in all_urls:
         fp.write(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n")
