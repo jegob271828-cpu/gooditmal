@@ -184,8 +184,4 @@ for path in ["sitemap.xml", os.path.join(DIR, "sitemap.xml")]:
         for u in all_urls:
             fp.write(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n")
         fp.write("</urlset>\n")
-        fp.write('<?xml version="1.0" ...>\n<urlset ...>\n')
-    for u in all_urls:
-        fp.write(f"<url>...</url>\n")
-    fp.write("</urlset>\n")
 print(f"단어 페이지 {len(urls)}개 생성, 사이트맵 {len(all_urls)}개 URL")
