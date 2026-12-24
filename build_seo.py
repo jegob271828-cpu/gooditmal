@@ -102,11 +102,7 @@ PAGE = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
-<meta property="og:type" content="article">
 <meta property="og:site_name" content="굳있말 큰말긃">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="{canon}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="website">
 <meta property="og:title" content="전체 단어 목록 - 굳있말 큰말긃 고유어 사전">
