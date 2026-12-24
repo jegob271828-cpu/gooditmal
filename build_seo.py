@@ -108,6 +108,10 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전체 단어 목록 - 굳있말 큰말긃 고유어 사전">
+<meta property="og:description" content="굳있말 큰말긃 고유어 사전에 실린 전체 단어 목록입니다.">
+<meta property="og:url" content="{BASE}/{DIR}/w/">
 <style>
 body{{margin:0;padding:40px 16px;background:#e6f1ec;color:#1f2d28;line-height:1.7;text-align:center;
   font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}}
