@@ -1,0 +1,440 @@
+{
+  "entries": [
+    {
+      "word": "나누재",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "회분",
+          "homonymNo": 1,
+          "definition": "석탄이나 목탄이 다 탄 뒤에 남는 불연성의 광물질."
+        }
+      ]
+    },
+    {
+      "word": "재몫",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "회분",
+          "homonymNo": 1,
+          "definition": "영양학에서, 음식물 속에 들어 있는 무기물 또는 그것의 전체 분량에 대한 비율을 이르는 말."
+        }
+      ]
+    },
+    {
+      "word": "넣몫",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "함량",
+          "homonymNo": 1,
+          "definition": "물질이 어떤 성분을 포함하고 있는 분량."
+        },
+        {
+          "id": 2,
+          "refWord": "함유량",
+          "homonymNo": 1,
+          "definition": "물질이 어떤 성분을 포함하고 있는 분량."
+        }
+      ]
+    },
+    {
+      "word": "넣있다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "함유",
+          "homonymNo": 1,
+          "definition": "물질이 어떤 성분을 포함하고 있음."
+        }
+      ]
+    },
+    {
+      "word": "긺넣다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "함유",
+          "homonymNo": 2,
+          "definition": "석유 성분이 포함되어 있음."
+        }
+      ]
+    },
+    {
+      "word": "속잡다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "집중",
+          "homonymNo": 1,
+          "definition": "지나치거나 모자람이 없이 또는 한쪽으로 치우침이 없이 마땅하고 떳떳한 도리를 취함."
+        }
+      ]
+    },
+    {
+      "word": "안모이다, 안모으다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "집중",
+          "homonymNo": 2,
+          "definition": "한곳을 중심으로 하여 모임. 또는 그렇게 모음."
+        }
+      ]
+    },
+    {
+      "word": "힘다하다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "집중",
+          "homonymNo": 2,
+          "definition": "한 가지 일에 모든 힘을 쏟아부음."
+        }
+      ]
+    },
+    {
+      "word": "웃예쁘다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미소",
+          "homonymNo": 2,
+          "definition": "아양을 부리며 아첨하듯이 웃음. 또는 그 웃음."
+        }
+      ]
+    },
+    {
+      "word": "작다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미소",
+          "homonymNo": 3,
+          "definition": "아주 작음."
+        }
+      ]
+    },
+    {
+      "word": "적다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미소",
+          "homonymNo": 4,
+          "definition": "아주 적음."
+        }
+      ]
+    },
+    {
+      "word": "작웃다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미소",
+          "homonymNo": 5,
+          "definition": "소리 없이 빙긋이 웃음. 또는 그런 웃음."
+        }
+      ]
+    },
+    {
+      "word": "안나누다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미분",
+          "homonymNo": 1,
+          "definition": "아직 나뉘지 않음."
+        }
+      ]
+    },
+    {
+      "word": "쌀곱",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미분",
+          "homonymNo": 2,
+          "definition": "쌀을 빻은 가루."
+        }
+      ]
+    },
+    {
+      "word": "작나누다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미분",
+          "homonymNo": 3,
+          "definition": "[수학] 어떤 함수의 미분 계수를 구하는 일. [수학] 함수 y=ƒ(x)에서 도함수 ƒ΄(x)와 x의 증분 Δx를 곱한 것을 함수 y=ƒ΄(x)에 대하여 이르는 말. dy=ƒ΄(x)Δx로 표시한다. [수학] 미분법 및 그에 연관된 이론과 응용을 연구하는 학문."
+        }
+      ]
+    },
+    {
+      "word": "작곱",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "미분",
+          "homonymNo": 4,
+          "definition": "고운 가루."
+        }
+      ]
+    },
+    {
+      "word": "쌓나누다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "적분",
+          "homonymNo": 1,
+          "definition": "[수학] 일정한 구간에서 정의된 함수의 그래프와 그 구간으로 둘러싸인 도형의 넓이. 또는 그 넓이를 구함. [수학] =정적분(닫힌 구간 [a, b]에서 정의된 함수 f(x)에 대하여, 구간의 폭이 한없이 작게 되도록 분할할 때에 분할한 구간의 길이와 그 구간에서의 함숫값의 대푯값을 곱하여 합한 값이 항상 일정한 값에 한없이 가까워지게 될 때, 그 극한값을 이르는 말). [수학] 어떤 함수가 주어졌을 때, 미분하면 그 주어진 함수가 되는 함수. ≒부정적분. [수학] =적분학(적분에 관한 성질을 연구하는 학문)."
+        }
+      ]
+    },
+    {
+      "word": "쌓품",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "적분",
+          "homonymNo": 2,
+          "definition": "쌓이고 쌓인 분한 마음."
+        }
+      ]
+    },
+    {
+      "word": "낳글",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "글자",
+          "homonymNo": 1,
+          "definition": "말을 적는 일정한 체계의 부호."
+        },
+        {
+          "id": 2,
+          "refWord": "문자",
+          "homonymNo": 2,
+          "definition": "[언어] 인간의 언어를 적는 데 사용하는 시각적인 기호 체계. 한자 따위의 표의 문자와 로마자, 한글 따위의 표음 문자로 대별된다."
+        }
+      ]
+    },
+    {
+      "word": "글",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "문자",
+          "homonymNo": 1,
+          "definition": "예전부터 전하여 내려오는, 한자로 된 숙어나 성구 또는 문장."
+        },
+        {
+          "id": 2,
+          "refWord": "문자",
+          "homonymNo": 2,
+          "definition": "학식이나 학문을 비유적으로 이르는 말. [수학] 수, 양, 도형 따위의 여러 가지 대상을 나타내기 위하여 쓰는 숫자 밖의 글자. [정보·통신] 키보드를 눌러서 화면에 나타낼 수 있는 한글, 알파벳, 한자, 숫자, 구두점 따위를 통틀어 이르는 말."
+        }
+      ]
+    },
+    {
+      "word": "글묻다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "문자",
+          "homonymNo": 3,
+          "definition": "남한테 글자를 배움."
+        }
+      ]
+    },
+    {
+      "word": "글피",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "문맥",
+          "homonymNo": 1,
+          "definition": "[언어] 글월에 표현된 의미의 앞뒤 연결."
+        }
+      ]
+    },
+    {
+      "word": "핏줄",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "맥락",
+          "homonymNo": 1,
+          "definition": "[의학] 혈관이 서로 연락되어 있는 계통. 사물 따위가 서로 이어져 있는 관계나 연관"
+        }
+      ]
+    },
+    {
+      "word": "새롭둥",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기운",
+          "homonymNo": 2,
+          "definition": "이상한 모양의 구름."
+        }
+      ]
+    },
+    {
+      "word": "돌힘",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기운",
+          "homonymNo": 3,
+          "definition": "어떤 일이 벌어지려고 하는 분위기."
+        }
+      ]
+    },
+    {
+      "word": "힘울",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기운",
+          "homonymNo": 4,
+          "definition": "글이나 글씨, 그림 따위에서 표현된 풍격과 정취."
+        }
+      ]
+    },
+    {
+      "word": "일둥",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기운",
+          "homonymNo": 5,
+          "definition": "[공예] 구름이 일어나는 모양을 도안화한 무늬."
+        }
+      ]
+    },
+    {
+      "word": "돕나르다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기운",
+          "homonymNo": 6,
+          "definition": "[역사] 중국 명나라ㆍ청나라 때에, 지방 관아에서 수납한 조세를 중앙 정부나 상급 지방 관아로 수송하던 일."
+        }
+      ]
+    },
+    {
+      "word": "돌틀",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "기운",
+          "homonymNo": 7,
+          "definition": "기회와 운수를 아울러 이르는 말."
+        }
+      ]
+    },
+    {
+      "word": "베풀몫",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "덕분",
+          "homonymNo": 1,
+          "definition": "베풀어 준 은혜나 도움."
+        }
+      ]
+    },
+    {
+      "word": "베풀품",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "덕택",
+          "homonymNo": 1,
+          "definition": "베풀어 준 은혜나 도움."
+        }
+      ]
+    },
+    {
+      "word": "아프씀",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "고통",
+          "homonymNo": 1,
+          "definition": "몸이나 마음의 괴로움과 아픔."
+        }
+      ]
+    },
+    {
+      "word": "낳줄",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "영양",
+          "homonymNo": 1,
+          "definition": "윗사람의 딸을 높여 이르는 말."
+        }
+      ]
+    },
+    {
+      "word": "순, 빈",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "영양",
+          "homonymNo": 3,
+          "definition": "[동물] 솟과의 포유류 중 야생 염소와 산양 따위의 짐승을 통틀어 이르는 말. 초식성으로 대부분 아프리카와 유라시아 지역에 분포한다."
+        }
+      ]
+    },
+    {
+      "word": "꽃모시다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "영양",
+          "homonymNo": 4,
+          "definition": "지위가 높아지고 명망을 얻어 부모를 영화롭게 잘 모심."
+        }
+      ]
+    },
+    {
+      "word": "빛모시다",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "영양",
+          "homonymNo": 4,
+          "definition": "[가톨릭] 인간으로서 천주를 잘 섬기는 일."
+        }
+      ]
+    },
+    {
+      "word": "기르날",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "영양",
+          "homonymNo": 5,
+          "definition": "[생명] 생물이 살아가는 데 필요한 에너지와 몸을 구성하는 성분을 외부에서 섭취하여 소화, 흡수, 순환, 호흡, 배설을 하는 과정. 또는 그것을 위하여 필요한 성분."
+        }
+      ]
+    },
+    {
+      "word": "밑기르날",
+      "senses": [
+        {
+          "id": 1,
+          "refWord": "영양소",
+          "homonymNo": 1,
+          "definition": "생명 성장을 촉진하고 생리적 과정에 필요한 에너지를 공급하는 영양분이 있는 물질. 고등 동물에서는 탄수화물ㆍ지방ㆍ단백질ㆍ비타민ㆍ무기질 따위가 있고, 고등 식물에서는 질소ㆍ칼륨ㆍ인 따위가 있다."
+        }
+      ]
+    }
+  ]
+}
